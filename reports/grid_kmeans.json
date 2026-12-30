@@ -1,0 +1,1778 @@
+{
+  "meta": {
+    "script": "experiments/exp_kmeans.py",
+    "generated_at": "2026-12-30 20:03:19",
+    "python": "3.11.9",
+    "numpy": "2.4.6",
+    "elapsed_sec": 6.08
+  },
+  "protocol": {
+    "features": "R=ml.data.build_matrix(drop_noise=True) (320×60), X=R/(||R||_2+1e-9) 按行 L2 归一化(与 ml/train.py::run_cluster 一致)",
+    "ks": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "seeds": [
+      0,
+      1,
+      7,
+      42,
+      123
+    ],
+    "n_init": 5,
+    "iters": 100,
+    "kmeans_impl": "ml.cluster.kmeans(X, k, seed, n_init=5) → 取 n_init 中 inertia 最小",
+    "silhouette_impl": "ml.cluster.silhouette(X, labels), 欧氏距离",
+    "n_users": 320,
+    "R_nonzero": 5026
+  },
+  "rows": [
+    {
+      "k": 2,
+      "seed": 0,
+      "silhouette": 0.1339,
+      "inertia": 210.632,
+      "n_init": 5,
+      "sec": 0.072
+    },
+    {
+      "k": 2,
+      "seed": 1,
+      "silhouette": 0.1339,
+      "inertia": 210.632,
+      "n_init": 5,
+      "sec": 0.064
+    },
+    {
+      "k": 2,
+      "seed": 7,
+      "silhouette": 0.1339,
+      "inertia": 210.632,
+      "n_init": 5,
+      "sec": 0.071
+    },
+    {
+      "k": 2,
+      "seed": 42,
+      "silhouette": 0.1339,
+      "inertia": 210.632,
+      "n_init": 5,
+      "sec": 0.068
+    },
+    {
+      "k": 2,
+      "seed": 123,
+      "silhouette": 0.1339,
+      "inertia": 210.632,
+      "n_init": 5,
+      "sec": 0.069
+    },
+    {
+      "k": 3,
+      "seed": 0,
+      "silhouette": 0.1055,
+      "inertia": 200.788,
+      "n_init": 5,
+      "sec": 0.071
+    },
+    {
+      "k": 3,
+      "seed": 1,
+      "silhouette": 0.1055,
+      "inertia": 200.788,
+      "n_init": 5,
+      "sec": 0.065
+    },
+    {
+      "k": 3,
+      "seed": 7,
+      "silhouette": 0.1059,
+      "inertia": 200.803,
+      "n_init": 5,
+      "sec": 0.097
+    },
+    {
+      "k": 3,
+      "seed": 42,
+      "silhouette": 0.1055,
+      "inertia": 200.838,
+      "n_init": 5,
+      "sec": 0.062
+    },
+    {
+      "k": 3,
+      "seed": 123,
+      "silhouette": 0.1059,
+      "inertia": 200.803,
+      "n_init": 5,
+      "sec": 0.06
+    },
+    {
+      "k": 4,
+      "seed": 0,
+      "silhouette": 0.0891,
+      "inertia": 195.257,
+      "n_init": 5,
+      "sec": 0.071
+    },
+    {
+      "k": 4,
+      "seed": 1,
+      "silhouette": 0.0891,
+      "inertia": 195.257,
+      "n_init": 5,
+      "sec": 0.072
+    },
+    {
+      "k": 4,
+      "seed": 7,
+      "silhouette": 0.0755,
+      "inertia": 195.646,
+      "n_init": 5,
+      "sec": 0.083
+    },
+    {
+      "k": 4,
+      "seed": 42,
+      "silhouette": 0.0829,
+      "inertia": 195.15,
+      "n_init": 5,
+      "sec": 0.085
+    },
+    {
+      "k": 4,
+      "seed": 123,
+      "silhouette": -0.0017,
+      "inertia": 194.364,
+      "n_init": 5,
+      "sec": 0.091
+    },
+    {
+      "k": 5,
+      "seed": 0,
+      "silhouette": 0.0864,
+      "inertia": 192.512,
+      "n_init": 5,
+      "sec": 0.116
+    },
+    {
+      "k": 5,
+      "seed": 1,
+      "silhouette": 0.0864,
+      "inertia": 192.512,
+      "n_init": 5,
+      "sec": 0.12
+    },
+    {
+      "k": 5,
+      "seed": 7,
+      "silhouette": 0.0102,
+      "inertia": 189.705,
+      "n_init": 5,
+      "sec": 0.12
+    },
+    {
+      "k": 5,
+      "seed": 42,
+      "silhouette": 0.0057,
+      "inertia": 189.568,
+      "n_init": 5,
+      "sec": 0.09
+    },
+    {
+      "k": 5,
+      "seed": 123,
+      "silhouette": 0.0008,
+      "inertia": 192.264,
+      "n_init": 5,
+      "sec": 0.113
+    },
+    {
+      "k": 6,
+      "seed": 0,
+      "silhouette": 0.0811,
+      "inertia": 188.558,
+      "n_init": 5,
+      "sec": 0.126
+    },
+    {
+      "k": 6,
+      "seed": 1,
+      "silhouette": 0.0811,
+      "inertia": 188.558,
+      "n_init": 5,
+      "sec": 0.098
+    },
+    {
+      "k": 6,
+      "seed": 7,
+      "silhouette": 0.0077,
+      "inertia": 187.089,
+      "n_init": 5,
+      "sec": 0.093
+    },
+    {
+      "k": 6,
+      "seed": 42,
+      "silhouette": 0.0597,
+      "inertia": 187.899,
+      "n_init": 5,
+      "sec": 0.08
+    },
+    {
+      "k": 6,
+      "seed": 123,
+      "silhouette": 0.059,
+      "inertia": 186.748,
+      "n_init": 5,
+      "sec": 0.084
+    },
+    {
+      "k": 7,
+      "seed": 0,
+      "silhouette": 0.0538,
+      "inertia": 184.221,
+      "n_init": 5,
+      "sec": 0.117
+    },
+    {
+      "k": 7,
+      "seed": 1,
+      "silhouette": 0.0538,
+      "inertia": 184.221,
+      "n_init": 5,
+      "sec": 0.123
+    },
+    {
+      "k": 7,
+      "seed": 7,
+      "silhouette": 0.012,
+      "inertia": 183.164,
+      "n_init": 5,
+      "sec": 0.137
+    },
+    {
+      "k": 7,
+      "seed": 42,
+      "silhouette": 0.0576,
+      "inertia": 184.626,
+      "n_init": 5,
+      "sec": 0.124
+    },
+    {
+      "k": 7,
+      "seed": 123,
+      "silhouette": 0.0115,
+      "inertia": 184.846,
+      "n_init": 5,
+      "sec": 0.123
+    },
+    {
+      "k": 8,
+      "seed": 0,
+      "silhouette": 0.0261,
+      "inertia": 180.473,
+      "n_init": 5,
+      "sec": 0.163
+    },
+    {
+      "k": 8,
+      "seed": 1,
+      "silhouette": 0.0261,
+      "inertia": 180.473,
+      "n_init": 5,
+      "sec": 0.148
+    },
+    {
+      "k": 8,
+      "seed": 7,
+      "silhouette": 0.015,
+      "inertia": 181.029,
+      "n_init": 5,
+      "sec": 0.16
+    },
+    {
+      "k": 8,
+      "seed": 42,
+      "silhouette": 0.0824,
+      "inertia": 182.418,
+      "n_init": 5,
+      "sec": 0.139
+    },
+    {
+      "k": 8,
+      "seed": 123,
+      "silhouette": 0.0166,
+      "inertia": 182.11,
+      "n_init": 5,
+      "sec": 0.131
+    },
+    {
+      "k": 9,
+      "seed": 0,
+      "silhouette": 0.0231,
+      "inertia": 178.644,
+      "n_init": 5,
+      "sec": 0.135
+    },
+    {
+      "k": 9,
+      "seed": 1,
+      "silhouette": 0.0231,
+      "inertia": 178.644,
+      "n_init": 5,
+      "sec": 0.158
+    },
+    {
+      "k": 9,
+      "seed": 7,
+      "silhouette": 0.019,
+      "inertia": 177.926,
+      "n_init": 5,
+      "sec": 0.151
+    },
+    {
+      "k": 9,
+      "seed": 42,
+      "silhouette": 0.0769,
+      "inertia": 179.806,
+      "n_init": 5,
+      "sec": 0.119
+    },
+    {
+      "k": 9,
+      "seed": 123,
+      "silhouette": 0.0209,
+      "inertia": 179.458,
+      "n_init": 5,
+      "sec": 0.165
+    },
+    {
+      "k": 10,
+      "seed": 0,
+      "silhouette": 0.0554,
+      "inertia": 175.947,
+      "n_init": 5,
+      "sec": 0.155
+    },
+    {
+      "k": 10,
+      "seed": 1,
+      "silhouette": 0.0554,
+      "inertia": 175.947,
+      "n_init": 5,
+      "sec": 0.163
+    },
+    {
+      "k": 10,
+      "seed": 7,
+      "silhouette": 0.023,
+      "inertia": 175.64,
+      "n_init": 5,
+      "sec": 0.135
+    },
+    {
+      "k": 10,
+      "seed": 42,
+      "silhouette": 0.0235,
+      "inertia": 175.623,
+      "n_init": 5,
+      "sec": 0.146
+    },
+    {
+      "k": 10,
+      "seed": 123,
+      "silhouette": 0.0584,
+      "inertia": 177.755,
+      "n_init": 5,
+      "sec": 0.153
+    }
+  ],
+  "summary": [
+    {
+      "k": 2,
+      "silhouette_mean": 0.1339,
+      "silhouette_std": 0.0,
+      "silhouette_min": 0.1339,
+      "silhouette_max": 0.1339,
+      "best_seed": 0,
+      "inertia_mean": 210.632,
+      "inertia_std": 0.0,
+      "inertia_min": 210.632,
+      "inertia_max": 210.632
+    },
+    {
+      "k": 3,
+      "silhouette_mean": 0.1057,
+      "silhouette_std": 0.0002,
+      "silhouette_min": 0.1055,
+      "silhouette_max": 0.1059,
+      "best_seed": 7,
+      "inertia_mean": 200.804,
+      "inertia_std": 0.018,
+      "inertia_min": 200.788,
+      "inertia_max": 200.838
+    },
+    {
+      "k": 4,
+      "silhouette_mean": 0.067,
+      "silhouette_std": 0.0347,
+      "silhouette_min": -0.0017,
+      "silhouette_max": 0.0891,
+      "best_seed": 0,
+      "inertia_mean": 195.135,
+      "inertia_std": 0.421,
+      "inertia_min": 194.364,
+      "inertia_max": 195.646
+    },
+    {
+      "k": 5,
+      "silhouette_mean": 0.0379,
+      "silhouette_std": 0.0397,
+      "silhouette_min": 0.0008,
+      "silhouette_max": 0.0864,
+      "best_seed": 0,
+      "inertia_mean": 191.312,
+      "inertia_std": 1.372,
+      "inertia_min": 189.568,
+      "inertia_max": 192.512
+    },
+    {
+      "k": 6,
+      "silhouette_mean": 0.0577,
+      "silhouette_std": 0.0268,
+      "silhouette_min": 0.0077,
+      "silhouette_max": 0.0811,
+      "best_seed": 0,
+      "inertia_mean": 187.77,
+      "inertia_std": 0.744,
+      "inertia_min": 186.748,
+      "inertia_max": 188.558
+    },
+    {
+      "k": 7,
+      "silhouette_mean": 0.0377,
+      "silhouette_std": 0.0213,
+      "silhouette_min": 0.0115,
+      "silhouette_max": 0.0576,
+      "best_seed": 42,
+      "inertia_mean": 184.216,
+      "inertia_std": 0.578,
+      "inertia_min": 183.164,
+      "inertia_max": 184.846
+    },
+    {
+      "k": 8,
+      "silhouette_mean": 0.0332,
+      "silhouette_std": 0.025,
+      "silhouette_min": 0.015,
+      "silhouette_max": 0.0824,
+      "best_seed": 42,
+      "inertia_mean": 181.301,
+      "inertia_std": 0.818,
+      "inertia_min": 180.473,
+      "inertia_max": 182.418
+    },
+    {
+      "k": 9,
+      "silhouette_mean": 0.0326,
+      "silhouette_std": 0.0222,
+      "silhouette_min": 0.019,
+      "silhouette_max": 0.0769,
+      "best_seed": 42,
+      "inertia_mean": 178.896,
+      "inertia_std": 0.665,
+      "inertia_min": 177.926,
+      "inertia_max": 179.806
+    },
+    {
+      "k": 10,
+      "silhouette_mean": 0.0431,
+      "silhouette_std": 0.0163,
+      "silhouette_min": 0.023,
+      "silhouette_max": 0.0584,
+      "best_seed": 123,
+      "inertia_mean": 176.182,
+      "inertia_std": 0.799,
+      "inertia_min": 175.623,
+      "inertia_max": 177.755
+    }
+  ],
+  "best_by_mean_silhouette": {
+    "k": 2,
+    "silhouette_mean": 0.1339,
+    "silhouette_std": 0.0,
+    "silhouette_min": 0.1339,
+    "silhouette_max": 0.1339,
+    "best_seed": 0,
+    "inertia_mean": 210.632,
+    "inertia_std": 0.0,
+    "inertia_min": 210.632,
+    "inertia_max": 210.632
+  },
+  "best_single_run": {
+    "k": 2,
+    "seed": 0,
+    "silhouette": 0.1339,
+    "inertia": 210.632,
+    "n_init": 5,
+    "sec": 0.072
+  },
+  "negative_silhouette_runs": [
+    {
+      "k": 4,
+      "seed": 123,
+      "silhouette": -0.0017,
+      "inertia": 194.364,
+      "n_init": 5,
+      "sec": 0.091
+    }
+  ],
+  "overall_dept_share": {
+    "计算机学院": 0.3,
+    "艺术学院": 0.2594,
+    "经管学院": 0.2313,
+    "外国语学院": 0.2094
+  },
+  "profiles_seed42": {
+    "2": {
+      "dept_purity": 0.2997,
+      "clusters": [
+        {
+          "cluster": 0,
+          "size": 153,
+          "mean_interactions": 14.33,
+          "min_interactions": 1,
+          "max_interactions": 45,
+          "top_dept": "计算机学院",
+          "top_dept_share": 0.294,
+          "depts": {
+            "计算机学院": 45,
+            "艺术学院": 44,
+            "外国语学院": 34,
+            "经管学院": 30
+          },
+          "category_pref": {
+            "失物招领": 0.394,
+            "二手交易": 0.393,
+            "讲座信息": 0.074,
+            "社团活动": 0.073,
+            "课程资料": 0.067
+          }
+        },
+        {
+          "cluster": 1,
+          "size": 167,
+          "mean_interactions": 16.96,
+          "min_interactions": 0,
+          "max_interactions": 59,
+          "top_dept": "计算机学院",
+          "top_dept_share": 0.305,
+          "depts": {
+            "计算机学院": 51,
+            "经管学院": 44,
+            "艺术学院": 39,
+            "外国语学院": 33
+          },
+          "category_pref": {
+            "讲座信息": 0.353,
+            "课程资料": 0.232,
+            "社团活动": 0.217,
+            "失物招领": 0.102,
+            "二手交易": 0.096
+          }
+        }
+      ]
+    },
+    "3": {
+      "dept_purity": 0.2998,
+      "clusters": [
+        {
+          "cluster": 0,
+          "size": 83,
+          "mean_interactions": 21.92,
+          "min_interactions": 3,
+          "max_interactions": 59,
+          "top_dept": "计算机学院",
+          "top_dept_share": 0.301,
+          "depts": {
+            "计算机学院": 25,
+            "经管学院": 25,
+            "艺术学院": 18,
+            "外国语学院": 15
+          },
+          "category_pref": {
+            "课程资料": 0.323,
+            "讲座信息": 0.305,
+            "社团活动": 0.128,
+            "失物招领": 0.125,
+            "二手交易": 0.119
+          }
+        },
+        {
+          "cluster": 1,
+          "size": 82,
+          "mean_interactions": 12.29,
+          "min_interactions": 0,
+          "max_interactions": 42,
+          "top_dept": "计算机学院",
+          "top_dept_share": 0.317,
+          "depts": {
+            "计算机学院": 26,
+            "艺术学院": 21,
+            "经管学院": 18,
+            "外国语学院": 17
+          },
+          "category_pref": {
+            "讲座信息": 0.438,
+            "社团活动": 0.38,
+            "课程资料": 0.069,
+            "失物招领": 0.061,
+            "二手交易": 0.052
+          }
+        },
+        {
+          "cluster": 2,
+          "size": 155,
+          "mean_interactions": 14.19,
+          "min_interactions": 1,
+          "max_interactions": 45,
+          "top_dept": "计算机学院",
+          "top_dept_share": 0.29,
+          "depts": {
+            "计算机学院": 45,
+            "艺术学院": 44,
+            "外国语学院": 35,
+            "经管学院": 31
+          },
+          "category_pref": {
+            "失物招领": 0.393,
+            "二手交易": 0.392,
+            "讲座信息": 0.075,
+            "社团活动": 0.072,
+            "课程资料": 0.067
+          }
+        }
+      ]
+    },
+    "4": {
+      "dept_purity": 0.3189,
+      "clusters": [
+        {
+          "cluster": 0,
+          "size": 84,
+          "mean_interactions": 13.15,
+          "min_interactions": 1,
+          "max_interactions": 48,
+          "top_dept": "计算机学院",
+          "top_dept_share": 0.321,
+          "depts": {
+            "计算机学院": 27,
+            "艺术学院": 20,
+            "经管学院": 20,
+            "外国语学院": 17
+          },
+          "category_pref": {
+            "讲座信息": 0.42,
+            "社团活动": 0.369,
+            "课程资料": 0.081,
+            "失物招领": 0.072,
+            "二手交易": 0.057
+          }
+        },
+        {
+          "cluster": 1,
+          "size": 99,
+          "mean_interactions": 25.21,
+          "min_interactions": 5,
+          "max_interactions": 59,
+          "top_dept": "计算机学院",
+          "top_dept_share": 0.354,
+          "depts": {
+            "计算机学院": 35,
+            "艺术学院": 26,
+            "外国语学院": 20,
+            "经管学院": 18
+          },
+          "category_pref": {
+            "失物招领": 0.331,
+            "二手交易": 0.328,
+            "讲座信息": 0.117,
+            "社团活动": 0.114,
+            "课程资料": 0.109
+          }
+        },
+        {
+          "cluster": 2,
+          "size": 70,
+          "mean_interactions": 6.16,
+          "min_interactions": 0,
+          "max_interactions": 15,
+          "top_dept": "艺术学院",
+          "top_dept_share": 0.286,
+          "depts": {
+            "艺术学院": 20,
+            "经管学院": 19,
+            "外国语学院": 17,
+            "计算机学院": 14
+          },
+          "category_pref": {
+            "二手交易": 0.445,
+            "失物招领": 0.418,
+            "课程资料": 0.046,
+            "社团活动": 0.046,
+            "讲座信息": 0.044
+          }
+        },
+        {
+          "cluster": 3,
+          "size": 67,
+          "mean_interactions": 14.84,
+          "min_interactions": 3,
+          "max_interactions": 49,
+          "top_dept": "计算机学院",
+          "top_dept_share": 0.299,
+          "depts": {
+            "计算机学院": 20,
+            "经管学院": 17,
+            "艺术学院": 17,
+            "外国语学院": 13
+          },
+          "category_pref": {
+            "课程资料": 0.425,
+            "讲座信息": 0.389,
+            "失物招领": 0.065,
+            "社团活动": 0.062,
+            "二手交易": 0.058
+          }
+        }
+      ]
+    },
+    "5": {
+      "dept_purity": 0.3091,
+      "clusters": [
+        {
+          "cluster": 0,
+          "size": 69,
+          "mean_interactions": 13.96,
+          "min_interactions": 3,
+          "max_interactions": 34,
+          "top_dept": "计算机学院",
+          "top_dept_share": 0.304,
+          "depts": {
+            "计算机学院": 21,
+            "经管学院": 18,
+            "艺术学院": 17,
+            "外国语学院": 13
+          },
+          "category_pref": {
+            "课程资料": 0.429,
+            "讲座信息": 0.404,
+            "社团活动": 0.058,
+            "失物招领": 0.058,
+            "二手交易": 0.051
+          }
+        },
+        {
+          "cluster": 1,
+          "size": 76,
+          "mean_interactions": 12.47,
+          "min_interactions": 1,
+          "max_interactions": 34,
+          "top_dept": "计算机学院",
+          "top_dept_share": 0.289,
+          "depts": {
+            "计算机学院": 22,
+            "艺术学院": 19,
+            "经管学院": 18,
+            "外国语学院": 17
+          },
+          "category_pref": {
+            "讲座信息": 0.438,
+            "社团活动": 0.39,
+            "课程资料": 0.065,
+            "失物招领": 0.057,
+            "二手交易": 0.05
+          }
+        },
+        {
+          "cluster": 2,
+          "size": 24,
+          "mean_interactions": 50.25,
+          "min_interactions": 39,
+          "max_interactions": 59,
+          "top_dept": "计算机学院",
+          "top_dept_share": 0.375,
+          "depts": {
+            "计算机学院": 9,
+            "经管学院": 7,
+            "外国语学院": 5,
+            "艺术学院": 3
+          },
+          "category_pref": {
+            "失物招领": 0.212,
+            "二手交易": 0.209,
+            "讲座信息": 0.199,
+            "社团活动": 0.195,
+            "课程资料": 0.185
+          }
+        },
+        {
+          "cluster": 3,
+          "size": 98,
+          "mean_interactions": 16.82,
+          "min_interactions": 4,
+          "max_interactions": 39,
+          "top_dept": "艺术学院",
+          "top_dept_share": 0.316,
+          "depts": {
+            "艺术学院": 31,
+            "计算机学院": 28,
+            "外国语学院": 23,
+            "经管学院": 16
+          },
+          "category_pref": {
+            "二手交易": 0.421,
+            "失物招领": 0.399,
+            "讲座信息": 0.064,
+            "社团活动": 0.062,
+            "课程资料": 0.054
+          }
+        },
+        {
+          "cluster": 4,
+          "size": 53,
+          "mean_interactions": 4.92,
+          "min_interactions": 0,
+          "max_interactions": 13,
+          "top_dept": "计算机学院",
+          "top_dept_share": 0.302,
+          "depts": {
+            "计算机学院": 16,
+            "经管学院": 15,
+            "艺术学院": 13,
+            "外国语学院": 9
+          },
+          "category_pref": {
+            "失物招领": 0.49,
+            "二手交易": 0.349,
+            "课程资料": 0.065,
+            "讲座信息": 0.054,
+            "社团活动": 0.042
+          }
+        }
+      ]
+    },
+    "6": {
+      "dept_purity": 0.3093,
+      "clusters": [
+        {
+          "cluster": 0,
+          "size": 55,
+          "mean_interactions": 29.44,
+          "min_interactions": 4,
+          "max_interactions": 59,
+          "top_dept": "计算机学院",
+          "top_dept_share": 0.309,
+          "depts": {
+            "计算机学院": 17,
+            "经管学院": 17,
+            "艺术学院": 13,
+            "外国语学院": 8
+          },
+          "category_pref": {
+            "课程资料": 0.303,
+            "讲座信息": 0.296,
+            "失物招领": 0.137,
+            "社团活动": 0.136,
+            "二手交易": 0.128
+          }
+        },
+        {
+          "cluster": 1,
+          "size": 78,
+          "mean_interactions": 12.83,
+          "min_interactions": 1,
+          "max_interactions": 42,
+          "top_dept": "计算机学院",
+          "top_dept_share": 0.295,
+          "depts": {
+            "计算机学院": 23,
+            "艺术学院": 20,
+            "经管学院": 18,
+            "外国语学院": 17
+          },
+          "category_pref": {
+            "讲座信息": 0.439,
+            "社团活动": 0.381,
+            "课程资料": 0.069,
+            "失物招领": 0.06,
+            "二手交易": 0.052
+          }
+        },
+        {
+          "cluster": 2,
+          "size": 35,
+          "mean_interactions": 6.23,
+          "min_interactions": 1,
+          "max_interactions": 14,
+          "top_dept": "计算机学院",
+          "top_dept_share": 0.371,
+          "depts": {
+            "计算机学院": 13,
+            "艺术学院": 10,
+            "经管学院": 10,
+            "外国语学院": 2
+          },
+          "category_pref": {
+            "失物招领": 0.482,
+            "二手交易": 0.39,
+            "讲座信息": 0.055,
+            "课程资料": 0.05,
+            "社团活动": 0.023
+          }
+        },
+        {
+          "cluster": 3,
+          "size": 29,
+          "mean_interactions": 7.0,
+          "min_interactions": 3,
+          "max_interactions": 14,
+          "top_dept": "计算机学院",
+          "top_dept_share": 0.31,
+          "depts": {
+            "计算机学院": 9,
+            "经管学院": 8,
+            "外国语学院": 7,
+            "艺术学院": 5
+          },
+          "category_pref": {
+            "课程资料": 0.483,
+            "讲座信息": 0.374,
+            "社团活动": 0.069,
+            "二手交易": 0.044,
+            "失物招领": 0.03
+          }
+        },
+        {
+          "cluster": 4,
+          "size": 79,
+          "mean_interactions": 21.84,
+          "min_interactions": 4,
+          "max_interactions": 45,
+          "top_dept": "计算机学院",
+          "top_dept_share": 0.291,
+          "depts": {
+            "计算机学院": 23,
+            "外国语学院": 23,
+            "艺术学院": 21,
+            "经管学院": 12
+          },
+          "category_pref": {
+            "失物招领": 0.386,
+            "二手交易": 0.378,
+            "讲座信息": 0.082,
+            "社团活动": 0.081,
+            "课程资料": 0.073
+          }
+        },
+        {
+          "cluster": 5,
+          "size": 44,
+          "mean_interactions": 5.91,
+          "min_interactions": 0,
+          "max_interactions": 13,
+          "top_dept": "艺术学院",
+          "top_dept_share": 0.318,
+          "depts": {
+            "艺术学院": 14,
+            "计算机学院": 11,
+            "外国语学院": 10,
+            "经管学院": 9
+          },
+          "category_pref": {
+            "二手交易": 0.485,
+            "失物招领": 0.362,
+            "社团活动": 0.058,
+            "讲座信息": 0.058,
+            "课程资料": 0.038
+          }
+        }
+      ]
+    },
+    "7": {
+      "dept_purity": 0.3374,
+      "clusters": [
+        {
+          "cluster": 0,
+          "size": 42,
+          "mean_interactions": 5.86,
+          "min_interactions": 0,
+          "max_interactions": 14,
+          "top_dept": "艺术学院",
+          "top_dept_share": 0.333,
+          "depts": {
+            "艺术学院": 14,
+            "计算机学院": 13,
+            "经管学院": 9,
+            "外国语学院": 6
+          },
+          "category_pref": {
+            "讲座信息": 0.476,
+            "社团活动": 0.35,
+            "失物招领": 0.069,
+            "课程资料": 0.057,
+            "二手交易": 0.049
+          }
+        },
+        {
+          "cluster": 1,
+          "size": 70,
+          "mean_interactions": 31.94,
+          "min_interactions": 9,
+          "max_interactions": 59,
+          "top_dept": "计算机学院",
+          "top_dept_share": 0.357,
+          "depts": {
+            "计算机学院": 25,
+            "外国语学院": 16,
+            "经管学院": 15,
+            "艺术学院": 14
+          },
+          "category_pref": {
+            "失物招领": 0.317,
+            "二手交易": 0.306,
+            "讲座信息": 0.129,
+            "社团活动": 0.126,
+            "课程资料": 0.122
+          }
+        },
+        {
+          "cluster": 2,
+          "size": 33,
+          "mean_interactions": 5.3,
+          "min_interactions": 2,
+          "max_interactions": 13,
+          "top_dept": "经管学院",
+          "top_dept_share": 0.333,
+          "depts": {
+            "经管学院": 11,
+            "艺术学院": 9,
+            "外国语学院": 8,
+            "计算机学院": 5
+          },
+          "category_pref": {
+            "二手交易": 0.44,
+            "失物招领": 0.44,
+            "讲座信息": 0.046,
+            "社团活动": 0.04,
+            "课程资料": 0.034
+          }
+        },
+        {
+          "cluster": 3,
+          "size": 67,
+          "mean_interactions": 14.24,
+          "min_interactions": 3,
+          "max_interactions": 34,
+          "top_dept": "计算机学院",
+          "top_dept_share": 0.299,
+          "depts": {
+            "计算机学院": 20,
+            "经管学院": 17,
+            "艺术学院": 17,
+            "外国语学院": 13
+          },
+          "category_pref": {
+            "课程资料": 0.431,
+            "讲座信息": 0.401,
+            "失物招领": 0.059,
+            "社团活动": 0.058,
+            "二手交易": 0.051
+          }
+        },
+        {
+          "cluster": 4,
+          "size": 44,
+          "mean_interactions": 9.45,
+          "min_interactions": 3,
+          "max_interactions": 18,
+          "top_dept": "艺术学院",
+          "top_dept_share": 0.386,
+          "depts": {
+            "艺术学院": 17,
+            "计算机学院": 12,
+            "外国语学院": 10,
+            "经管学院": 5
+          },
+          "category_pref": {
+            "二手交易": 0.488,
+            "失物招领": 0.375,
+            "社团活动": 0.05,
+            "讲座信息": 0.046,
+            "课程资料": 0.041
+          }
+        },
+        {
+          "cluster": 5,
+          "size": 21,
+          "mean_interactions": 6.71,
+          "min_interactions": 1,
+          "max_interactions": 14,
+          "top_dept": "计算机学院",
+          "top_dept_share": 0.381,
+          "depts": {
+            "计算机学院": 8,
+            "经管学院": 6,
+            "艺术学院": 5,
+            "外国语学院": 2
+          },
+          "category_pref": {
+            "失物招领": 0.525,
+            "二手交易": 0.369,
+            "课程资料": 0.05,
+            "讲座信息": 0.05,
+            "社团活动": 0.007
+          }
+        },
+        {
+          "cluster": 6,
+          "size": 43,
+          "mean_interactions": 19.95,
+          "min_interactions": 4,
+          "max_interactions": 48,
+          "top_dept": "计算机学院",
+          "top_dept_share": 0.302,
+          "depts": {
+            "计算机学院": 13,
+            "外国语学院": 12,
+            "经管学院": 11,
+            "艺术学院": 7
+          },
+          "category_pref": {
+            "讲座信息": 0.396,
+            "社团活动": 0.378,
+            "课程资料": 0.089,
+            "失物招领": 0.075,
+            "二手交易": 0.063
+          }
+        }
+      ]
+    },
+    "8": {
+      "dept_purity": 0.3187,
+      "clusters": [
+        {
+          "cluster": 0,
+          "size": 63,
+          "mean_interactions": 15.52,
+          "min_interactions": 3,
+          "max_interactions": 49,
+          "top_dept": "计算机学院",
+          "top_dept_share": 0.302,
+          "depts": {
+            "计算机学院": 19,
+            "艺术学院": 17,
+            "经管学院": 15,
+            "外国语学院": 12
+          },
+          "category_pref": {
+            "课程资料": 0.42,
+            "讲座信息": 0.396,
+            "失物招领": 0.065,
+            "社团活动": 0.061,
+            "二手交易": 0.057
+          }
+        },
+        {
+          "cluster": 1,
+          "size": 39,
+          "mean_interactions": 7.03,
+          "min_interactions": 2,
+          "max_interactions": 13,
+          "top_dept": "外国语学院",
+          "top_dept_share": 0.282,
+          "depts": {
+            "外国语学院": 11,
+            "计算机学院": 10,
+            "艺术学院": 9,
+            "经管学院": 9
+          },
+          "category_pref": {
+            "二手交易": 0.474,
+            "失物招领": 0.383,
+            "讲座信息": 0.055,
+            "课程资料": 0.044,
+            "社团活动": 0.044
+          }
+        },
+        {
+          "cluster": 2,
+          "size": 64,
+          "mean_interactions": 15.66,
+          "min_interactions": 2,
+          "max_interactions": 48,
+          "top_dept": "计算机学院",
+          "top_dept_share": 0.281,
+          "depts": {
+            "计算机学院": 18,
+            "经管学院": 16,
+            "外国语学院": 16,
+            "艺术学院": 14
+          },
+          "category_pref": {
+            "讲座信息": 0.4,
+            "社团活动": 0.381,
+            "课程资料": 0.081,
+            "失物招领": 0.077,
+            "二手交易": 0.061
+          }
+        },
+        {
+          "cluster": 3,
+          "size": 14,
+          "mean_interactions": 6.79,
+          "min_interactions": 3,
+          "max_interactions": 15,
+          "top_dept": "计算机学院",
+          "top_dept_share": 0.357,
+          "depts": {
+            "计算机学院": 5,
+            "艺术学院": 4,
+            "外国语学院": 3,
+            "经管学院": 2
+          },
+          "category_pref": {
+            "失物招领": 0.453,
+            "二手交易": 0.4,
+            "课程资料": 0.074,
+            "社团活动": 0.053,
+            "讲座信息": 0.021
+          }
+        },
+        {
+          "cluster": 4,
+          "size": 15,
+          "mean_interactions": 7.07,
+          "min_interactions": 1,
+          "max_interactions": 13,
+          "top_dept": "艺术学院",
+          "top_dept_share": 0.467,
+          "depts": {
+            "艺术学院": 7,
+            "计算机学院": 4,
+            "经管学院": 3,
+            "外国语学院": 1
+          },
+          "category_pref": {
+            "二手交易": 0.453,
+            "失物招领": 0.396,
+            "讲座信息": 0.066,
+            "社团活动": 0.057,
+            "课程资料": 0.028
+          }
+        },
+        {
+          "cluster": 5,
+          "size": 81,
+          "mean_interactions": 29.0,
+          "min_interactions": 8,
+          "max_interactions": 59,
+          "top_dept": "计算机学院",
+          "top_dept_share": 0.333,
+          "depts": {
+            "计算机学院": 27,
+            "外国语学院": 19,
+            "艺术学院": 19,
+            "经管学院": 16
+          },
+          "category_pref": {
+            "失物招领": 0.323,
+            "二手交易": 0.321,
+            "讲座信息": 0.122,
+            "社团活动": 0.12,
+            "课程资料": 0.114
+          }
+        },
+        {
+          "cluster": 6,
+          "size": 22,
+          "mean_interactions": 5.05,
+          "min_interactions": 0,
+          "max_interactions": 10,
+          "top_dept": "计算机学院",
+          "top_dept_share": 0.364,
+          "depts": {
+            "计算机学院": 8,
+            "艺术学院": 7,
+            "经管学院": 6,
+            "外国语学院": 1
+          },
+          "category_pref": {
+            "讲座信息": 0.541,
+            "社团活动": 0.243,
+            "课程资料": 0.162,
+            "二手交易": 0.036,
+            "失物招领": 0.018
+          }
+        },
+        {
+          "cluster": 7,
+          "size": 22,
+          "mean_interactions": 5.05,
+          "min_interactions": 1,
+          "max_interactions": 10,
+          "top_dept": "经管学院",
+          "top_dept_share": 0.318,
+          "depts": {
+            "经管学院": 7,
+            "艺术学院": 6,
+            "计算机学院": 5,
+            "外国语学院": 4
+          },
+          "category_pref": {
+            "失物招领": 0.541,
+            "二手交易": 0.369,
+            "讲座信息": 0.045,
+            "课程资料": 0.036,
+            "社团活动": 0.009
+          }
+        }
+      ]
+    },
+    "9": {
+      "dept_purity": 0.3187,
+      "clusters": [
+        {
+          "cluster": 0,
+          "size": 61,
+          "mean_interactions": 15.7,
+          "min_interactions": 3,
+          "max_interactions": 49,
+          "top_dept": "计算机学院",
+          "top_dept_share": 0.295,
+          "depts": {
+            "计算机学院": 18,
+            "艺术学院": 17,
+            "经管学院": 14,
+            "外国语学院": 12
+          },
+          "category_pref": {
+            "课程资料": 0.42,
+            "讲座信息": 0.394,
+            "失物招领": 0.066,
+            "社团活动": 0.063,
+            "二手交易": 0.058
+          }
+        },
+        {
+          "cluster": 1,
+          "size": 39,
+          "mean_interactions": 7.18,
+          "min_interactions": 3,
+          "max_interactions": 13,
+          "top_dept": "艺术学院",
+          "top_dept_share": 0.256,
+          "depts": {
+            "艺术学院": 10,
+            "外国语学院": 10,
+            "计算机学院": 10,
+            "经管学院": 9
+          },
+          "category_pref": {
+            "二手交易": 0.471,
+            "失物招领": 0.386,
+            "社团活动": 0.05,
+            "课程资料": 0.046,
+            "讲座信息": 0.046
+          }
+        },
+        {
+          "cluster": 2,
+          "size": 52,
+          "mean_interactions": 17.65,
+          "min_interactions": 3,
+          "max_interactions": 48,
+          "top_dept": "计算机学院",
+          "top_dept_share": 0.308,
+          "depts": {
+            "计算机学院": 16,
+            "经管学院": 13,
+            "外国语学院": 12,
+            "艺术学院": 11
+          },
+          "category_pref": {
+            "讲座信息": 0.393,
+            "社团活动": 0.383,
+            "课程资料": 0.084,
+            "失物招领": 0.076,
+            "二手交易": 0.063
+          }
+        },
+        {
+          "cluster": 3,
+          "size": 10,
+          "mean_interactions": 4.3,
+          "min_interactions": 1,
+          "max_interactions": 9,
+          "top_dept": "计算机学院",
+          "top_dept_share": 0.4,
+          "depts": {
+            "计算机学院": 4,
+            "经管学院": 2,
+            "艺术学院": 2,
+            "外国语学院": 2
+          },
+          "category_pref": {
+            "失物招领": 0.512,
+            "二手交易": 0.302,
+            "课程资料": 0.116,
+            "讲座信息": 0.047,
+            "社团活动": 0.023
+          }
+        },
+        {
+          "cluster": 4,
+          "size": 15,
+          "mean_interactions": 7.8,
+          "min_interactions": 2,
+          "max_interactions": 13,
+          "top_dept": "艺术学院",
+          "top_dept_share": 0.467,
+          "depts": {
+            "艺术学院": 7,
+            "经管学院": 3,
+            "计算机学院": 3,
+            "外国语学院": 2
+          },
+          "category_pref": {
+            "二手交易": 0.462,
+            "失物招领": 0.402,
+            "讲座信息": 0.068,
+            "社团活动": 0.043,
+            "课程资料": 0.026
+          }
+        },
+        {
+          "cluster": 5,
+          "size": 79,
+          "mean_interactions": 29.58,
+          "min_interactions": 10,
+          "max_interactions": 59,
+          "top_dept": "计算机学院",
+          "top_dept_share": 0.329,
+          "depts": {
+            "计算机学院": 26,
+            "艺术学院": 19,
+            "外国语学院": 18,
+            "经管学院": 16
+          },
+          "category_pref": {
+            "失物招领": 0.323,
+            "二手交易": 0.319,
+            "讲座信息": 0.122,
+            "社团活动": 0.121,
+            "课程资料": 0.114
+          }
+        },
+        {
+          "cluster": 6,
+          "size": 21,
+          "mean_interactions": 4.86,
+          "min_interactions": 0,
+          "max_interactions": 11,
+          "top_dept": "计算机学院",
+          "top_dept_share": 0.381,
+          "depts": {
+            "计算机学院": 8,
+            "艺术学院": 6,
+            "经管学院": 4,
+            "外国语学院": 3
+          },
+          "category_pref": {
+            "讲座信息": 0.49,
+            "课程资料": 0.225,
+            "社团活动": 0.225,
+            "失物招领": 0.039,
+            "二手交易": 0.02
+          }
+        },
+        {
+          "cluster": 7,
+          "size": 25,
+          "mean_interactions": 6.08,
+          "min_interactions": 2,
+          "max_interactions": 10,
+          "top_dept": "经管学院",
+          "top_dept_share": 0.28,
+          "depts": {
+            "经管学院": 7,
+            "艺术学院": 7,
+            "计算机学院": 6,
+            "外国语学院": 5
+          },
+          "category_pref": {
+            "失物招领": 0.487,
+            "二手交易": 0.434,
+            "课程资料": 0.039,
+            "讲座信息": 0.026,
+            "社团活动": 0.013
+          }
+        },
+        {
+          "cluster": 8,
+          "size": 18,
+          "mean_interactions": 6.61,
+          "min_interactions": 2,
+          "max_interactions": 14,
+          "top_dept": "经管学院",
+          "top_dept_share": 0.333,
+          "depts": {
+            "经管学院": 6,
+            "计算机学院": 5,
+            "艺术学院": 4,
+            "外国语学院": 3
+          },
+          "category_pref": {
+            "讲座信息": 0.529,
+            "社团活动": 0.294,
+            "课程资料": 0.067,
+            "失物招领": 0.067,
+            "二手交易": 0.042
+          }
+        }
+      ]
+    },
+    "10": {
+      "dept_purity": 0.3437,
+      "clusters": [
+        {
+          "cluster": 0,
+          "size": 40,
+          "mean_interactions": 5.88,
+          "min_interactions": 0,
+          "max_interactions": 14,
+          "top_dept": "艺术学院",
+          "top_dept_share": 0.325,
+          "depts": {
+            "艺术学院": 13,
+            "计算机学院": 12,
+            "经管学院": 11,
+            "外国语学院": 4
+          },
+          "category_pref": {
+            "讲座信息": 0.468,
+            "社团活动": 0.379,
+            "课程资料": 0.055,
+            "失物招领": 0.051,
+            "二手交易": 0.047
+          }
+        },
+        {
+          "cluster": 1,
+          "size": 23,
+          "mean_interactions": 50.61,
+          "min_interactions": 39,
+          "max_interactions": 59,
+          "top_dept": "计算机学院",
+          "top_dept_share": 0.391,
+          "depts": {
+            "计算机学院": 9,
+            "经管学院": 7,
+            "外国语学院": 5,
+            "艺术学院": 2
+          },
+          "category_pref": {
+            "失物招领": 0.214,
+            "二手交易": 0.212,
+            "讲座信息": 0.196,
+            "社团活动": 0.192,
+            "课程资料": 0.186
+          }
+        },
+        {
+          "cluster": 2,
+          "size": 17,
+          "mean_interactions": 6.82,
+          "min_interactions": 2,
+          "max_interactions": 13,
+          "top_dept": "艺术学院",
+          "top_dept_share": 0.353,
+          "depts": {
+            "艺术学院": 6,
+            "经管学院": 5,
+            "计算机学院": 4,
+            "外国语学院": 2
+          },
+          "category_pref": {
+            "二手交易": 0.466,
+            "失物招领": 0.422,
+            "社团活动": 0.052,
+            "课程资料": 0.043,
+            "讲座信息": 0.017
+          }
+        },
+        {
+          "cluster": 3,
+          "size": 64,
+          "mean_interactions": 14.56,
+          "min_interactions": 3,
+          "max_interactions": 34,
+          "top_dept": "计算机学院",
+          "top_dept_share": 0.281,
+          "depts": {
+            "计算机学院": 18,
+            "经管学院": 17,
+            "艺术学院": 16,
+            "外国语学院": 13
+          },
+          "category_pref": {
+            "课程资料": 0.432,
+            "讲座信息": 0.4,
+            "社团活动": 0.059,
+            "失物招领": 0.058,
+            "二手交易": 0.05
+          }
+        },
+        {
+          "cluster": 4,
+          "size": 74,
+          "mean_interactions": 19.84,
+          "min_interactions": 5,
+          "max_interactions": 39,
+          "top_dept": "计算机学院",
+          "top_dept_share": 0.338,
+          "depts": {
+            "计算机学院": 25,
+            "艺术学院": 21,
+            "外国语学院": 17,
+            "经管学院": 11
+          },
+          "category_pref": {
+            "失物招领": 0.406,
+            "二手交易": 0.403,
+            "社团活动": 0.066,
+            "讲座信息": 0.065,
+            "课程资料": 0.06
+          }
+        },
+        {
+          "cluster": 5,
+          "size": 15,
+          "mean_interactions": 5.6,
+          "min_interactions": 1,
+          "max_interactions": 11,
+          "top_dept": "计算机学院",
+          "top_dept_share": 0.333,
+          "depts": {
+            "计算机学院": 5,
+            "艺术学院": 4,
+            "经管学院": 4,
+            "外国语学院": 2
+          },
+          "category_pref": {
+            "失物招领": 0.571,
+            "二手交易": 0.31,
+            "课程资料": 0.071,
+            "讲座信息": 0.048,
+            "社团活动": 0.0
+          }
+        },
+        {
+          "cluster": 6,
+          "size": 42,
+          "mean_interactions": 18.36,
+          "min_interactions": 2,
+          "max_interactions": 42,
+          "top_dept": "计算机学院",
+          "top_dept_share": 0.333,
+          "depts": {
+            "计算机学院": 14,
+            "外国语学院": 13,
+            "经管学院": 8,
+            "艺术学院": 7
+          },
+          "category_pref": {
+            "讲座信息": 0.432,
+            "社团活动": 0.377,
+            "课程资料": 0.074,
+            "失物招领": 0.061,
+            "二手交易": 0.056
+          }
+        },
+        {
+          "cluster": 7,
+          "size": 22,
+          "mean_interactions": 6.05,
+          "min_interactions": 2,
+          "max_interactions": 11,
+          "top_dept": "外国语学院",
+          "top_dept_share": 0.455,
+          "depts": {
+            "外国语学院": 10,
+            "艺术学院": 7,
+            "经管学院": 3,
+            "计算机学院": 2
+          },
+          "category_pref": {
+            "二手交易": 0.489,
+            "失物招领": 0.361,
+            "讲座信息": 0.068,
+            "课程资料": 0.045,
+            "社团活动": 0.038
+          }
+        },
+        {
+          "cluster": 8,
+          "size": 12,
+          "mean_interactions": 4.75,
+          "min_interactions": 2,
+          "max_interactions": 7,
+          "top_dept": "经管学院",
+          "top_dept_share": 0.417,
+          "depts": {
+            "经管学院": 5,
+            "计算机学院": 5,
+            "艺术学院": 2
+          },
+          "category_pref": {
+            "失物招领": 0.404,
+            "二手交易": 0.351,
+            "课程资料": 0.14,
+            "讲座信息": 0.07,
+            "社团活动": 0.035
+          }
+        },
+        {
+          "cluster": 9,
+          "size": 11,
+          "mean_interactions": 6.0,
+          "min_interactions": 2,
+          "max_interactions": 10,
+          "top_dept": "艺术学院",
+          "top_dept_share": 0.455,
+          "depts": {
+            "艺术学院": 5,
+            "经管学院": 3,
+            "计算机学院": 2,
+            "外国语学院": 1
+          },
+          "category_pref": {
+            "二手交易": 0.409,
+            "失物招领": 0.394,
+            "社团活动": 0.106,
+            "讲座信息": 0.076,
+            "课程资料": 0.015
+          }
+        }
+      ]
+    }
+  }
+}
