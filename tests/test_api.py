@@ -77,6 +77,32 @@ def test_publish_and_pool():
         assert c.post("/api/publish", json={"text": "abc"}).status_code == 400
 
 
+def test_profile_cold_start():
+    """选做B: 冷启动用户(u0320 历史 0 条)有标记+热门引导; 活跃用户(u0030)不触发。"""
+    with _client() as c:
+        p = c.get("/api/profile", params={"user_id": "u0320"}).json()
+        assert p["cold_start"] is True and p["history_count"] == 0
+        assert p["cold_threshold"] == 3 and len(p["categories"]) == 5
+        assert len(p["hot_items"]) == 5
+        pops = [x["popularity"] for x in p["hot_items"]]
+        assert pops == sorted(pops, reverse=True), "热门引导应按全站交互数降序"
+        cat = p["categories"][0]
+        pc = c.get("/api/profile", params={"user_id": "u0320", "category": cat}).json()
+        assert pc["hot_category"] == cat and all(x["category"] == cat for x in pc["hot_items"])
+        assert c.get("/api/profile", params={"user_id": "u0320", "category": "不存在"}).status_code == 422
+        warm = c.get("/api/profile", params={"user_id": "u0030"}).json()
+        assert warm["cold_start"] is False and warm["history_count"] >= 3
+        assert c.get("/api/profile", params={"user_id": "u9999"}).status_code == 404
+        # 推荐接口响应头标注冷启动; 缓存命中路径也要带
+        r = c.get("/api/recommend", params={"user_id": "u0320", "k": 5})
+        assert r.status_code == 200 and r.headers.get("x-cold-start") == "true"
+        assert c.get("/api/recommend", params={"user_id": "u0320", "k": 5}).headers.get("x-cold-start") == "true"
+        r2 = c.get("/api/recommend", params={"user_id": "u0030", "k": 5})
+        assert r2.headers.get("x-cold-start") == "false"
+        s = c.get("/api/stats").json()
+        assert s["cold_threshold"] == 3 and s["cold_users"] >= 1
+
+
 if __name__ == "__main__":
     fails = 0
     for name, fn in sorted(globals().items()):

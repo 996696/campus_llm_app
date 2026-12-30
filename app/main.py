@@ -38,6 +38,8 @@ USER_IDS = {u["user_id"] for u in USERS}
 CACHE_MAX = 512          # LRU 缓存容量上限(B11)
 AUDIT_MAX = 2000         # 审核记录内存上限
 K_MIN, K_MAX = 1, 50     # k 的取值范围
+COLD_MIN_INTER = 3       # 选做B: 历史交互 < 3 条视为冷启动用户(与 ml/recommend.py 口径一致)
+CATEGORIES = sorted({it["category"] for it in ITEMS})
 
 
 def _profiles():
@@ -182,18 +184,58 @@ def _rec_for(i, user_id, k):
 
 @app.get("/api/recommend")
 def recommend(user_id: str, k: int = 10):
-    """给指定用户返回 Top-K 推荐, 并附可核验的理由。"""
+    """给指定用户返回 Top-K 推荐, 并附可核验的理由。
+
+    选做B: 响应头 X-Cold-Start 标注该用户是否冷启动(历史交互 < 3 条)。
+    """
     if user_id not in USER_IDS:
         raise HTTPException(404, "user not found")
     if not (K_MIN <= k <= K_MAX):
         raise HTTPException(422, f"k must be in [{K_MIN}, {K_MAX}]")
+    i = int(user_id[1:]) - 1
+    cold = PROFILES[i]["n"] < COLD_MIN_INTER
+    headers = {"X-Cold-Start": "true" if cold else "false"}
     hit = _cache_get((user_id, k))
     if hit is not None:
-        return JSONResponse(hit)
-    i = int(user_id[1:]) - 1
+        return JSONResponse(hit, headers=headers)
     out = _rec_for(i, user_id, k)
     _cache_put((user_id, k), out)
-    return JSONResponse(out)
+    return JSONResponse(out, headers=headers)
+
+
+@app.get("/api/profile")
+def profile(user_id: str, category: str = ""):
+    """选做B: 用户画像摘要 + 冷启动标记 + 引导用的全站热门内容。
+
+    - history_count / cold_start: 基于过滤噪声后的真实交互数(R, drop_noise=True)
+    - hot_items: 未读物品按全站交互数(Popularity)降序 Top5, 可按 category 过滤;
+      线上推荐引擎本身是 ItemKNN(S5 实测冷启动 P@10 最优), 故冷启动只切换展示引导,
+      不改推荐排序, 避免把 S5 已证明效果有限的 blend 强加给线上接口。
+    """
+    if user_id not in USER_IDS:
+        raise HTTPException(404, "user not found")
+    if category and category not in CATEGORIES:
+        raise HTTPException(422, f"category must be one of {CATEGORIES}")
+    i = int(user_id[1:]) - 1
+    n = PROFILES[i]["n"]
+    pop = R.sum(axis=0)
+    order = np.argsort(pop)[::-1]
+    hot = []
+    for j in order:
+        if R[i, j] > 0:
+            continue                       # 已读过的全站热门不再推给本人
+        it = ITEMS[j]
+        if category and it["category"] != category:
+            continue
+        hot.append({"item_id": it["item_id"], "title": it["title"],
+                    "category": it["category"], "popularity": int(pop[j]),
+                    "reason": f"全站 {int(pop[j])} 次交互的热门内容，适合作为新用户的探索起点。"})
+        if len(hot) >= 5:
+            break
+    return {"user_id": user_id, "history_count": n,
+            "cold_start": n < COLD_MIN_INTER, "cold_threshold": COLD_MIN_INTER,
+            "categories": CATEGORIES, "category_counts": PROFILES[i]["cats"],
+            "hot_category": category or None, "hot_items": hot}
 
 
 @app.post("/api/recommend/batch")
@@ -237,7 +279,9 @@ def stats():
     return {"users": N_U, "items": N_I, "interactions": len(DATA["inter"]),
             "llm_backend": ENGINE["llm"].backend, "llm_model": ENGINE["llm"].model,
             "warm_sec": ENGINE.get("warm_sec"), "cache_size": len(ENGINE["cache"]),
-            "audit_size": len(ENGINE["audit"])}
+            "audit_size": len(ENGINE["audit"]),
+            "cold_users": sum(1 for p in PROFILES if p["n"] < COLD_MIN_INTER),
+            "cold_threshold": COLD_MIN_INTER}
 
 
 if __name__ == "__main__":
