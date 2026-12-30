@@ -39,6 +39,14 @@ td{overflow-wrap:anywhere}
 .muted{color:var(--dim);font-size:13px}
 mark{background:#4c8dff33;color:#cfe0ff;border-radius:3px;padding:0 2px}
 .err{color:var(--bad);font-size:13px}
+.guide{margin-top:10px;border:1px solid var(--warn);background:#f5a52414;border-radius:10px;padding:10px 12px}
+.guide .gt{font-size:13px;color:var(--warn);font-weight:600;margin-bottom:6px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0}
+.chip{background:transparent;border:1px solid var(--line);color:var(--fg);border-radius:999px;padding:5px 12px;font-size:13px;cursor:pointer}
+.chip.on{border-color:var(--warn);color:var(--warn);background:#f5a5241a}
+.hotlist{display:grid;gap:8px;margin-top:8px}
+.hotitem{border:1px solid var(--line);border-radius:8px;padding:8px 10px;background:#12161b;font-size:13px}
+.hotitem .m{font-size:12px;color:var(--dim)}
 @media (max-width:640px){
   header{padding:14px 14px}
   main{padding:12px;gap:12px}
@@ -63,6 +71,7 @@ mark{background:#4c8dff33;color:#cfe0ff;border-radius:3px;padding:0 2px}
       <button onclick="login()">进入社群</button>
       <span class="muted" id="who"></span>
     </div>
+    <div id="coldBox"></div>
   </section>
 
   <section>
@@ -127,8 +136,38 @@ async function login(){
     const r = await api('/api/login', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({user_id: uid})});
     sessionStorage.setItem('uid', uid);
     $('#who').textContent = '当前：' + r.name;
+    profile(uid);
     rec();
-  }catch(e){ $('#who').innerHTML = `<span class="err">${esc(e.message)}</span>`; $('#recs').innerHTML = ''; }
+  }catch(e){ $('#who').innerHTML = `<span class="err">${esc(e.message)}</span>`; $('#recs').innerHTML = ''; $('#coldBox').innerHTML = ''; }
+}
+
+// 选做B: 冷启动引导。历史交互 < 3 条的新用户登录后显示引导条,
+// 可点选分类查看全站热门内容(Popularity), 作为个性化推荐不足时的探索起点。
+let coldState = {uid: '', cold: false, cat: ''};
+async function profile(uid){
+  try{
+    const p = await api(`/api/profile?user_id=${encodeURIComponent(uid)}`);
+    coldState = {uid, cold: p.cold_start, cat: ''};
+    if (!p.cold_start){ $('#coldBox').innerHTML = ''; return; }
+    const chips = p.categories.map(c =>
+      `<button class="chip" data-cat="${esc(c)}" onclick="loadHot('${esc(c)}')">${esc(c)}</button>`).join('');
+    $('#coldBox').innerHTML = `<div class="guide"><div class="gt">新用户引导：你目前只有 ${esc(p.history_count)} 条历史交互（少于 ${esc(p.cold_threshold)} 条，属于冷启动用户）</div>`
+      + `<div class="muted" style="font-size:13px">个性化推荐可能不够准。先选择 1–3 个感兴趣的分类，看看全站热门内容，或到下方「推荐流」随便逛逛。</div>`
+      + `<div class="chips">${chips}</div><div class="hotlist" id="hotlist"></div></div>`;
+  }catch(e){ $('#coldBox').innerHTML = `<div class="err">${esc(e.message)}</div>`; }
+}
+async function loadHot(cat){
+  const uid = coldState.uid;
+  if (!uid || !coldState.cold) return;
+  coldState.cat = cat;
+  document.querySelectorAll('#coldBox .chip').forEach(b => b.classList.toggle('on', b.dataset.cat === cat));
+  $('#hotlist').innerHTML = '<div class="muted">加载中…</div>';
+  try{
+    const p = await api(`/api/profile?user_id=${encodeURIComponent(uid)}&category=${encodeURIComponent(cat)}`);
+    $('#hotlist').innerHTML = p.hot_items.length ? p.hot_items.map(x =>
+      `<div class="hotitem"><div class="t">${esc(x.title)}</div><div class="m">${esc(x.category)} · 全站热度 ${esc(x.popularity)}</div>`
+      + `<div class="m">${esc(x.reason)}</div></div>`).join('') : '<div class="muted">该分类暂无未读热门内容</div>';
+  }catch(e){ $('#hotlist').innerHTML = `<div class="err">${esc(e.message)}</div>`; }
 }
 
 async function publish(){

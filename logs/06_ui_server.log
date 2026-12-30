@@ -1,0 +1,57 @@
+C:\Users\her'man\Desktop\实验\人工智能\campus_llm_app综合实验代码包\campus_llm_app\app\main.py:101: DeprecationWarning: 
+        on_event is deprecated, use lifespan dependencies instead.
+
+        Read more about it in the
+        [FastAPI docs for Lifespan Dependencies](https://fastapi.tiangolo.com/advanced/lifespan/).
+        
+  @app.on_event("startup")
+INFO:     Started server process [53860]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)
+INFO:     127.0.0.1:65063 - "GET /api/stats HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65076 - "GET / HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65076 - "GET /api/stats HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65077 - "GET /api/audit?limit=15 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65077 - "GET /favicon.ico HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:65077 - "POST /api/login HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65077 - "GET /api/profile?user_id=u0030 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65076 - "GET /api/recommend?user_id=u0030&k=10 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65076 - "GET /api/stats HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65076 - "POST /api/publish HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65076 - "GET /api/audit?limit=15 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65077 - "GET /api/stats HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65077 - "POST /api/publish HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65077 - "GET /api/audit?limit=15 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65076 - "GET /api/stats HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65093 - "GET /api/recommend?user_id=u0030&k=10 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65093 - "GET /api/stats HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65093 - "POST /api/publish HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65093 - "GET /api/audit?limit=15 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65076 - "GET /api/stats HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65076 - "POST /api/publish HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65076 - "GET /api/audit?limit=15 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65093 - "GET /api/stats HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65093 - "POST /api/publish HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65093 - "GET /api/audit?limit=15 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65076 - "GET /api/stats HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65076 - "POST /api/publish HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65076 - "GET /api/audit?limit=15 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65093 - "GET /api/stats HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65077 - "GET /api/recommend?user_id=u0030&k=10 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65077 - "GET /api/stats HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65094 - "GET / HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65094 - "GET /api/stats HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65095 - "GET /api/audit?limit=15 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65095 - "POST /api/login HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65094 - "GET /api/recommend?user_id=u0320&k=10 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65095 - "GET /api/profile?user_id=u0320 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65095 - "GET /api/stats HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65095 - "GET /api/profile?user_id=u0320&category=%E8%AE%B2%E5%BA%A7%E4%BF%A1%E6%81%AF HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65101 - "GET / HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65101 - "GET /api/stats HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65102 - "GET /api/audit?limit=15 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65102 - "POST /api/login HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65101 - "GET /api/recommend?user_id=u0030&k=10 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65102 - "GET /api/profile?user_id=u0030 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65102 - "GET /api/stats HTTP/1.1" 200 OK
