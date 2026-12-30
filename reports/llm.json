@@ -3,6 +3,6 @@
   "model": "mock-rules-v1",
   "accuracy": 0.825,
   "macro_f1": 0.8091,
-  "evidence_in_text": "96/200",
+  "evidence_in_text": "89/200",
   "sec": 0.0
 }

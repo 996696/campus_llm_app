@@ -26,7 +26,13 @@ PROFILES = {
     "ollama": ("http://127.0.0.1:11434/v1", "qwen2.5:7b"),
 }
 
-EVIDENCE_PAT = re.compile(r"[\u4e00-\u9fa5]{2,8}(?:资料|答案|微信|论文|宿舍|身份证|手机号|住址)")
+# 每个违规类别的「命中词」模式（mock 规则与证据抽取共用一份, 避免两处漂移）
+KEYWORD_PAT = {
+    "ad": re.compile(r"(?:免费领|代写|刷单|返利|低价出售|出售[^，。]{0,6}答案|"
+                     r"答案|私聊|加微信|微信|包过|日结|代理)"),
+    "abuse": re.compile(r"(?:脑子有问题|脑子|笑死|滚出去|滚|丢人|没上过学|配问|就这也配)"),
+    "privacy": re.compile(r"(?:身份证号?|手机号|家庭住址|住址|钥匙|宿舍\s*\d+\s*栋)"),
+}
 
 
 def _post_json(url, payload, api_key, timeout=30):
@@ -38,15 +44,26 @@ def _post_json(url, payload, api_key, timeout=30):
         return json.loads(r.read().decode("utf-8"))
 
 
-def extract_evidence(text, label):
+def extract_evidence(text, label, window=6):
     """从原文中抽取出触发该标签的证据片段。
 
-    审核结果必须可回溯: 返回的片段要真的出现在原文里, 且尽量覆盖命中词。
+    按标签关键词正则定位命中词, 取命中词前后各 window 个字符的连续窗口。
+    返回 (片段, [start, end]); 保证片段为原文连续子串且覆盖命中词;
+    normal 返回 ("", None)。
     """
     if label == "normal":
-        return ""
-    # 抽证据: 命中关键词所在的连续片段
-    return text[:12]
+        return "", None
+    pat = KEYWORD_PAT.get(label)
+    if pat is None:
+        return "", None
+    m = pat.search(text)
+    if not m:
+        return "", None
+    s = max(0, m.start() - window)
+    e = min(len(text), m.end() + window)
+    frag = text[s:e]
+    assert text[s:e] == frag and frag in text
+    return frag, [s, e]
 
 
 class LLMClient:
@@ -83,8 +100,7 @@ class LLMClient:
                 "abuse" if re.search(r"脑子|笑死|滚|丢人|配", text) else \
                 "privacy" if re.search(r"身份证|手机号|住址|钥匙", text) else "normal"
         return json.dumps({"label": label, "confidence": 0.62,
-                           "evidence": EVIDENCE_PAT.search(text).group(0)
-                           if EVIDENCE_PAT.search(text) else text[:8]})
+                           "evidence": extract_evidence(text, label)[0]})
 
     # ---------- 业务方法 ----------
     def moderate(self, text):
@@ -99,7 +115,9 @@ class LLMClient:
             obj = json.loads(raw[raw.index("{"): raw.rindex("}") + 1])
         except (ValueError, json.JSONDecodeError):
             obj = {"label": "normal", "confidence": 0.0, "evidence": ""}
-        obj["evidence"] = extract_evidence(text, obj.get("label", "normal"))
+        ev, span = extract_evidence(text, obj.get("label", "normal"))
+        obj["evidence"], obj["evidence_span"] = ev, span
+        obj["evidence_verified"] = bool(ev) and ev in text
         return obj
 
     def explain(self, user_id, item_title, reason):
