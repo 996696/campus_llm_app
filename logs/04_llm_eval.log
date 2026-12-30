@@ -1,0 +1,16 @@
+========================================================================
+S6 大模型审核评测 (mock 后端, 200 条分层样本 seed=42)
+时间: 2026-12-30 23:01:34 | Python 3.11.9 | numpy 2.4.6
+样本构成: {'normal': 89, 'ad': 42, 'abuse': 38, 'privacy': 31} | label_source={'groupA': 181, 'groupB': 19}
+[修后] Acc=0.905 Macro-F1=0.8889 evidence=114/200 calls=200 parse_failures=0 avg=0.0089ms
+[修前复刻·前200条] 构成={'normal': 93, 'ad': 44, 'abuse': 37, 'privacy': 26} Acc=0.825 Macro-F1=0.8091 evidence=96/200
+[修前复刻·分层200] Acc=0.77 Macro-F1=0.7444 evidence=85/200
+[修后·前200条] Acc=0.92 Macro-F1=0.9147 evidence=114/200
+[同样本变化] 修后改对=29 修后改错=2 都对=152 都错=17
+[修后错误] 共 19 条, 按 label_source: {'groupB': 19}; 按来源准确率: {'groupA': {'n': 181, 'correct': 181, 'accuracy': 1.0}, 'groupB': {'n': 19, 'correct': 0, 'accuracy': 0.0}}
+[故障注入:first_round_non_json] n=100 首轮成功=0 重试成功=100 最终降级=0 标签一致=100 attempts={'2': 100} chat_calls=200 parse_failures=100
+[故障注入:first_round_invalid_label] n=100 首轮成功=0 重试成功=100 最终降级=0 标签一致=100 attempts={'2': 100} chat_calls=200 parse_failures=100
+[故障注入:always_non_json_retry_exhausted] n=100 首轮成功=0 重试成功=0 最终降级=100 标签一致=100 attempts={'3': 100} chat_calls=300 parse_failures=300
+[故障注入:first_round_fenced_json] n=100 首轮成功=100 重试成功=0 最终降级=0 标签一致=100 attempts={'1': 100} chat_calls=100 parse_failures=0
+已保存 figures/fig_llm_confusion.png
+完成, 总耗时 1.25 s
