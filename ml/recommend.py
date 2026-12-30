@@ -71,11 +71,19 @@ class SocialMF:
     目标: min ||R - P Q^T||^2 + lam*(||P||^2+||Q||^2)
            + alpha * sum_ij W_ij * ||P_i - P_j||^2
     其中 W 为社交关系矩阵, alpha 控制社交正则强度。
+
+    对 p_i 求导: dL/dp_i 中的社交项为 +2*alpha*sum_j W_ij(p_i - p_j),
+    因此梯度下降是 p_i -= lr * alpha * sum_j W_ij(p_i - p_j) / D_i
+    (除以度 D_i 做归一化, 避免社交度高的用户一步被推飞)。
+    冷用户保护: alpha_i = alpha * n_i / (n_i + beta), n_i 为训练交互数,
+    交互越少的用户越依赖社交项把向量拉向好友。
     """
 
-    def __init__(self, k=16, epochs=60, lr=0.01, lam=0.05, alpha=0.6, seed=42):
+    def __init__(self, k=16, epochs=60, lr=0.01, lam=0.05, alpha=0.6,
+                 beta=5.0, seed=42, cold_protect=True):
         self.k, self.epochs, self.lr = k, epochs, lr
-        self.lam, self.alpha, self.seed = lam, alpha, seed
+        self.lam, self.alpha, self.beta = lam, alpha, beta
+        self.seed, self.cold_protect = seed, cold_protect
 
     def fit(self, R, W):
         rng = np.random.default_rng(self.seed)
@@ -83,17 +91,21 @@ class SocialMF:
         self.P_ = rng.normal(0, 0.1, (n, self.k))
         self.Q_ = rng.normal(0, 0.1, (m, self.k))
         D = W.sum(axis=1)
+        n_inter = (R > 0).sum(axis=1)
         for _ in range(self.epochs):
             for i in range(n):
-                idx = np.where(R[i] > 0)[0]
-                for j in idx:
+                alpha_i = self.alpha
+                if self.cold_protect:
+                    alpha_i *= n_inter[i] / (n_inter[i] + self.beta)
+                for j in np.where(R[i] > 0)[0]:
                     err = R[i, j] - self.P_[i] @ self.Q_[j]
+                    old_pi = self.P_[i].copy()
+                    self.Q_[j] += self.lr * (err * old_pi - self.lam * self.Q_[j])
                     self.P_[i] += self.lr * (err * self.Q_[j] - self.lam * self.P_[i])
-                    self.Q_[j] += self.lr * (err * self.P_[i] - self.lam * self.Q_[j])
-                # 社交正则: 让关系紧密的用户向量彼此靠近
-                if D[i] > 0:
-                    diff = (W[i][:, None] * (self.P_[i] - self.P_)).sum(axis=0)
-                    self.P_[i] += self.lr * self.alpha * diff
+                # 社交正则: 让关系紧密的用户向量彼此靠近（梯度下降, 原实现误写成 += 梯度上升）
+                if D[i] > 0 and alpha_i > 0:
+                    diff = (W[i][:, None] * (self.P_[i] - self.P_)).sum(axis=0) / D[i]
+                    self.P_[i] -= self.lr * alpha_i * diff
         return self
 
     def score(self, R):

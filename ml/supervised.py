@@ -33,12 +33,21 @@ class LogisticRegression:
         self.w_ = np.zeros((d, self.n_cls_))
         self.b_ = np.zeros(self.n_cls_)
         Y = _onehot(y, self.n_cls_)
-        for _ in range(self.epochs):
-            P = _softmax(X @ self.w_ + self.b_)
+        self.history_ = []  # [(epoch, loss, train_acc)] 供收敛曲线使用
+        for ep in range(1, self.epochs + 1):
+            Z = X @ self.w_ + self.b_
+            P = _softmax(Z)
             err = P - Y
-            # 权重衰减项保证参数不会无限增长
-            self.w_ -= self.lr * (X.T @ err + self.l2 * self.w_)
+            # 交叉熵对 w 的梯度是 X^T err / n(对样本平均), 对 b 的梯度是 err.mean(axis=0);
+            # 两者统一按样本平均归约, 否则偏置的更新量会被错误地放大/缩小 n 倍
+            self.w_ -= self.lr * (X.T @ err / n + self.l2 * self.w_)
             self.b_ -= self.lr * err.mean(axis=0)
+            if ep == 1 or ep % 10 == 0 or ep == self.epochs:
+                ce = float(-(Y * np.log(P + 1e-12)).sum(axis=1).mean())
+                loss = ce + 0.5 * self.l2 * float((self.w_ ** 2).sum())
+                acc = float((P.argmax(axis=1) == y).mean())
+                self.history_.append({"epoch": ep, "loss": round(loss, 6),
+                                      "train_acc": round(acc, 4)})
         return self
 
     def predict(self, X):
