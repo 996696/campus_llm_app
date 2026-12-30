@@ -77,7 +77,7 @@ def _reason(i, j):
 PROFILES = _profiles()
 ENGINE = {"rec": None, "llm": llm_client.LLMClient(), "cache": OrderedDict(),
           "audit": [], "S": None, "cand": None, "lock": threading.Lock(),
-          "explain_cache": {}, "warm_sec": None}
+          "explain_cache": {}, "warm_sec": None, "pool": []}
 
 
 def _cache_get(key):
@@ -141,13 +141,29 @@ def publish(body: dict):
         ENGINE["audit"].append(rec)
         if len(ENGINE["audit"]) > AUDIT_MAX:
             del ENGINE["audit"][:len(ENGINE["audit"]) - AUDIT_MAX]
-    return {"audit": res, "published": res["label"] == "normal"}
+    if res["label"] != "normal":
+        return {"audit": res, "published": False, "item_id": None}
+    # B13: 审核通过的内容真正进入推荐池(带 p 前缀的新内容编号)
+    with ENGINE["lock"]:
+        pid = f"p{len(ENGINE['pool']) + 1:04d}"
+        ENGINE["pool"].append({"item_id": pid, "title": text[:24],
+                               "category": "用户发布", "text": text})
+        ENGINE["cache"].clear()          # 池子变了, 让旧的推荐结果缓存失效
+    return {"audit": res, "published": True, "item_id": pid}
 
 
 def _rec_for(i, user_id, k):
     """按预计算的候选表取前 k 个未读物品, 组装可核验理由。"""
     out = []
     S = ENGINE["S"]
+    # B13: 审核通过的新发布内容优先进入推荐流(最多 3 条, 最新在前)
+    with ENGINE["lock"]:
+        pool = list(ENGINE["pool"])[-3:][::-1]
+    for p in pool:
+        out.append({"item_id": p["item_id"], "title": p["title"], "category": p["category"],
+                    "score": None, "reason": "平台新发布且通过审核的内容，优先展示。",
+                    "reason_evidence": {"pool": True, "published": True},
+                    "llm_explain": "这是刚通过审核的新内容，推荐给你看看。"})
     for j in ENGINE["cand"][i][:k]:
         it = ITEMS[j]
         reason, rev = _reason(i, j)
@@ -161,7 +177,7 @@ def _rec_for(i, user_id, k):
                     "category": it["category"], "score": round(float(S[i, j]), 4),
                     "reason": reason, "reason_evidence": rev,
                     "llm_explain": explain})
-    return out
+    return out[:k]
 
 
 @app.get("/api/recommend")
