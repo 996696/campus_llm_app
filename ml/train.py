@@ -45,9 +45,12 @@ def metrics(y, p):
 
 
 def run_supervised(d):
-    X, y, vocab, labels = D.build_text_matrix(d["texts"])
-    tr, te = D.train_test_split(list(range(len(y))), 0.25, seed=7)
-    Xtr, Xte, ytr, yte = X[tr], X[te], y[tr], y[te]
+    texts = d["texts"]
+    tr, te = D.train_test_split(list(range(len(texts))), 0.25, seed=7)
+    # B2: 先切分, 只在训练集上建词表; 测试集用同一词表做变换
+    Xtr, ytr, vocab, labels = D.build_text_matrix([texts[i] for i in tr])
+    Xte, yte, _, _ = D.build_text_matrix([texts[i] for i in te],
+                                         vocab=vocab, labels=labels)
     rows = []
     for name, kw_grid in [("logreg", {"lr": [0.2, 0.5], "l2": [0.001, 0.01, 0.1]}),
                           ("knn", {"k": [3, 5, 9]}),

@@ -39,16 +39,31 @@ def train_test_split(rows, test_ratio=0.2, seed=42):
     return [rows[i] for i in idx[:cut]], [rows[i] for i in idx[cut:]]
 
 
-def build_text_matrix(texts):
-    """词袋 + 二元特征, 返回 X, y, vocab。"""
-    vocab = {w: i for i, w in enumerate(
-        sorted({c for t in texts for c in t["text"]}))}
+def _char_ngrams(text):
+    """单字(unigram) + 相邻两字(bigram) 特征, 忽略空白字符。"""
+    chars = [c for c in text if not c.isspace()]
+    return chars + [chars[i] + chars[i + 1] for i in range(len(chars) - 1)]
+
+
+def build_text_matrix(texts, vocab=None, labels=None):
+    """词袋(单字) + 二元特征(相邻字 bigram), 返回 X, y, vocab, labels。
+
+    vocab / labels 为 None 时只在传入的 texts 上建立(应传训练集);
+    变换测试集时传入训练集返回的 vocab / labels, 避免词表泄漏。
+    """
+    if vocab is None:
+        vocab = {g: i for i, g in enumerate(
+            sorted({g for t in texts for g in _char_ngrams(t["text"])}))}
+    if labels is None:
+        labels = sorted({t["label"] for t in texts})
     X = np.zeros((len(texts), len(vocab)), dtype=np.float32)
     for i, t in enumerate(texts):
-        for c in t["text"]:
-            X[i, vocab[c]] += 1.0
-    labels = sorted({t["label"] for t in texts})
-    y = np.array([labels.index(t["label"]) for t in texts])
+        for g in _char_ngrams(t["text"]):
+            j = vocab.get(g)
+            if j is not None:
+                X[i, j] += 1.0
+    y = np.array([labels.index(t["label"]) if t["label"] in labels else -1
+                  for t in texts])
     return X, y, vocab, labels
 
 
