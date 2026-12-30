@@ -1,0 +1,13 @@
+[exp_feature] start 2026-12-30 18:42:56 python=3.11.9 numpy=2.4.6
+[feature_compare] split seed=7 ratio=0.25 n_train=675 n_test=225 labels=['abuse', 'ad', 'normal', 'privacy']
+[feature] unigram_full_vocab             dims=152   logreg: acc=0.9111 f1=0.8999 train_acc=0.9170 (0.088s)  knn: acc=0.9022 f1=0.8903 train_acc=0.9170 (0.052s)  nb: acc=0.9111 f1=0.8999 train_acc=0.9170 (0.01s)  tree: acc=0.9067 f1=0.8930 train_acc=0.9170 (0.065s)
+[feature] unigram_bigram_full_vocab      dims=447   logreg: acc=0.9111 f1=0.8999 train_acc=0.9170 (0.905s)  knn: acc=0.9067 f1=0.8951 train_acc=0.9185 (0.694s)  nb: acc=0.9111 f1=0.8999 train_acc=0.9170 (0.007s)  tree: acc=0.9067 f1=0.8930 train_acc=0.9170 (0.165s)
+[feature] unigram_bigram_train_vocab     dims=447   logreg: acc=0.9111 f1=0.8999 train_acc=0.9170 (0.726s)  knn: acc=0.9067 f1=0.8951 train_acc=0.9185 (0.689s)  nb: acc=0.9111 f1=0.8999 train_acc=0.9170 (0.007s)  tree: acc=0.9067 f1=0.8930 train_acc=0.9170 (0.282s)
+[feature_compare] consistency_with_reports_supervised=True  elapsed=3.73s
+[noise_compare] leave_out seed=42 ratio=0.2 epochs=40
+[noise] drop_noise=False R_nnz=5290 Rtr_nnz=4320 Rte_nnz=970 itemknn: P@10=0.2153 R@10=0.7103 cold=0.0450(n=20)  mf: P@10=0.1781 R@10=0.5876 cold=0.0200(n=20)  socialmf: P@10=0.1825 R@10=0.6021 cold=0.0200(n=20)
+[noise] drop_noise=True R_nnz=5026 Rtr_nnz=4110 Rte_nnz=916 itemknn: P@10=0.1875 R@10=0.6550 cold=0.0385(n=26)  mf: P@10=0.1506 R@10=0.5262 cold=0.0115(n=26)  socialmf: P@10=0.1531 R@10=0.5349 cold=0.0115(n=26)
+[noise_compare] delta(new-old)={'itemknn': {'p@10': -0.0278, 'r@10': -0.0553, 'cold_p@10': -0.0065}, 'mf': {'p@10': -0.0275, 'r@10': -0.0614, 'cold_p@10': -0.0085}, 'socialmf': {'p@10': -0.0294, 'r@10': -0.0672, 'cold_p@10': -0.0085}}
+[noise_compare] consistency_with_reports_recommend=True  elapsed=5.55s
+[output] reports/feature_compare.json/.md  reports/noise_compare.json/.md  total=9.29s
+[done]

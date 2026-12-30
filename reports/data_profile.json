@@ -1,0 +1,450 @@
+{
+  "meta": {
+    "generated_at": "2026-12-30 18:33:43",
+    "script": "scripts/profile_data.py",
+    "data_dir": "data",
+    "python": "3.11.9",
+    "numpy": "2.4.6",
+    "elapsed_sec": 0.107,
+    "file_md5": {
+      "data/users.csv": "bd4b97a4eae204950e2176c6301456e3",
+      "data/items.csv": "aceceae1cd87a3d23401c74cc627e2c6",
+      "data/interactions.csv": "8f891ab4b5011b04e885ccc2d8870804",
+      "data/social.csv": "5289e7e724bbc157f0a3d72387fe983f",
+      "data/texts.csv": "24b908a30b7f6f96eb1bd5f5ef83dd6e",
+      "data/context.csv": "77065b966ef5d047ac4ddb405023c445"
+    }
+  },
+  "tables": {
+    "users": {
+      "rows": 320,
+      "cols": [
+        "user_id",
+        "age",
+        "dept",
+        "device",
+        "group_id",
+        "signup_day"
+      ],
+      "n_cols": 6,
+      "missing_cells": 0,
+      "missing_by_col": {},
+      "duplicate_rows": 0
+    },
+    "items": {
+      "rows": 60,
+      "cols": [
+        "item_id",
+        "title",
+        "category",
+        "owner_id",
+        "created_ts"
+      ],
+      "n_cols": 5,
+      "missing_cells": 0,
+      "missing_by_col": {},
+      "duplicate_rows": 0
+    },
+    "interactions": {
+      "rows": 5290,
+      "cols": [
+        "user_id",
+        "item_id",
+        "ts",
+        "hour",
+        "device",
+        "action",
+        "dwell_sec",
+        "is_noise"
+      ],
+      "n_cols": 8,
+      "missing_cells": 0,
+      "missing_by_col": {},
+      "duplicate_rows": 0
+    },
+    "social": {
+      "rows": 971,
+      "cols": [
+        "src",
+        "dst",
+        "weight"
+      ],
+      "n_cols": 3,
+      "missing_cells": 0,
+      "missing_by_col": {},
+      "duplicate_rows": 0
+    },
+    "texts": {
+      "rows": 900,
+      "cols": [
+        "text_id",
+        "text",
+        "label",
+        "label_source"
+      ],
+      "n_cols": 4,
+      "missing_cells": 0,
+      "missing_by_col": {},
+      "duplicate_rows": 0
+    },
+    "context": {
+      "rows": 5290,
+      "cols": [
+        "user_id",
+        "item_id",
+        "hour",
+        "device",
+        "is_evening"
+      ],
+      "n_cols": 5,
+      "missing_cells": 0,
+      "missing_by_col": {},
+      "duplicate_rows": 0
+    }
+  },
+  "users": {
+    "rows": 320,
+    "dept": {
+      "外国语学院": 67,
+      "经管学院": 74,
+      "艺术学院": 83,
+      "计算机学院": 96
+    },
+    "device": {
+      "android": 97,
+      "ios": 97,
+      "web": 126
+    },
+    "group_id": {
+      "0": 80,
+      "1": 80,
+      "2": 80,
+      "3": 80
+    },
+    "age": {
+      "min": 17,
+      "mean": 21.38,
+      "max": 26
+    },
+    "signup_day": {
+      "min": 1.0,
+      "median": 61.0,
+      "max": 119.0,
+      "mean": 61.97
+    },
+    "unique_user_id": 320
+  },
+  "items": {
+    "rows": 60,
+    "category": {
+      "二手交易": 12,
+      "失物招领": 12,
+      "社团活动": 12,
+      "讲座信息": 12,
+      "课程资料": 12
+    },
+    "category_min": 12,
+    "category_max": 12,
+    "distinct_owners": 53,
+    "created_ts": {
+      "min": 559,
+      "max": 19542
+    },
+    "unique_item_id": 60
+  },
+  "interactions": {
+    "rows": 5290,
+    "unique_users": 319,
+    "unique_items": 60,
+    "unique_user_item_pairs": 5290,
+    "is_noise": {
+      "count": 264,
+      "rate": 0.0499,
+      "values": {
+        "0": 5026,
+        "1": 264
+      }
+    },
+    "action": {
+      "click": 3987,
+      "collect": 1303
+    },
+    "action_noise": {
+      "click": {
+        "noise": 200,
+        "rate": 0.0502
+      },
+      "collect": {
+        "noise": 64,
+        "rate": 0.0491
+      }
+    },
+    "device": {
+      "android": 1445,
+      "ios": 1799,
+      "web": 2046
+    },
+    "hour": {
+      "00": 227,
+      "01": 236,
+      "02": 210,
+      "03": 220,
+      "04": 210,
+      "05": 214,
+      "06": 219,
+      "07": 222,
+      "08": 187,
+      "09": 223,
+      "10": 225,
+      "11": 214,
+      "12": 231,
+      "13": 223,
+      "14": 249,
+      "15": 225,
+      "16": 205,
+      "17": 217,
+      "18": 222,
+      "19": 215,
+      "20": 221,
+      "21": 214,
+      "22": 221,
+      "23": 240
+    },
+    "peak_hour": 14,
+    "per_user": {
+      "quantiles": {
+        "min": 0.0,
+        "p25": 6.0,
+        "median": 11.0,
+        "p75": 23.0,
+        "p90": 35.1,
+        "max": 60.0,
+        "mean": 16.53
+      },
+      "users_lt3_incl_noise": 10,
+      "users_lt3_excl_noise": 11,
+      "users_eq0_incl_noise": 1,
+      "users_eq0_excl_noise": 1,
+      "users_saturated_60_incl_noise": 10,
+      "cold_user_ids_excl_noise": [
+        "u0261",
+        "u0277",
+        "u0280",
+        "u0286",
+        "u0287",
+        "u0298",
+        "u0307",
+        "u0309",
+        "u0310",
+        "u0312",
+        "u0320"
+      ]
+    },
+    "per_item": {
+      "quantiles": {
+        "min": 61.0,
+        "p25": 72.0,
+        "median": 95.0,
+        "p75": 101.0,
+        "p90": 105.1,
+        "max": 121.0,
+        "mean": 88.17
+      },
+      "zero_exposure_items": 0,
+      "top5_items": [
+        {
+          "item_id": "i0044",
+          "exposure": 121
+        },
+        {
+          "item_id": "i0015",
+          "exposure": 114
+        },
+        {
+          "item_id": "i0040",
+          "exposure": 113
+        },
+        {
+          "item_id": "i0035",
+          "exposure": 108
+        },
+        {
+          "item_id": "i0055",
+          "exposure": 107
+        }
+      ],
+      "top5_share": 0.1064,
+      "top10_share": 0.2057
+    },
+    "dwell_sec": {
+      "min": 5,
+      "median": 154.0,
+      "mean": 153.37,
+      "max": 300
+    },
+    "referential_integrity": {
+      "unknown_user_rows": 0,
+      "unknown_item_rows": 0
+    }
+  },
+  "social": {
+    "edges": 971,
+    "unique_undirected_pairs": 971,
+    "self_loops": 0,
+    "duplicate_pairs": 0,
+    "weight": {
+      "min": 0.3,
+      "mean": 0.6459,
+      "median": 0.642,
+      "max": 0.999
+    },
+    "degree": {
+      "avg": 6.0687,
+      "min": 1,
+      "median": 6.0,
+      "max": 15
+    },
+    "isolated_users": 0,
+    "isolated_user_ids": [],
+    "within_group_edge_ratio": 0.7642,
+    "network_density": 0.019024
+  },
+  "texts": {
+    "rows": 900,
+    "label": {
+      "abuse": 170,
+      "ad": 190,
+      "normal": 400,
+      "privacy": 140
+    },
+    "label_share": {
+      "abuse": 0.1889,
+      "ad": 0.2111,
+      "normal": 0.4444,
+      "privacy": 0.1556
+    },
+    "label_source": {
+      "groupA": 824,
+      "groupB": 76
+    },
+    "groupB_count": 76,
+    "groupB_rate": 0.0844,
+    "true_label_noise": {
+      "mismatch": 76,
+      "rate": 0.0844,
+      "unknown_template": 0,
+      "groupB_mismatch": 76,
+      "groupA_mismatch": 0,
+      "by_label": {
+        "abuse": {
+          "n": 170,
+          "mismatch": 17,
+          "mismatch_rate": 0.1
+        },
+        "ad": {
+          "n": 190,
+          "mismatch": 17,
+          "mismatch_rate": 0.0895
+        },
+        "normal": {
+          "n": 400,
+          "mismatch": 31,
+          "mismatch_rate": 0.0775
+        },
+        "privacy": {
+          "n": 140,
+          "mismatch": 11,
+          "mismatch_rate": 0.0786
+        }
+      },
+      "by_template_truth": {
+        "abuse": {
+          "n": 183,
+          "mismatch": 30,
+          "mismatch_rate": 0.1639
+        },
+        "ad": {
+          "n": 194,
+          "mismatch": 21,
+          "mismatch_rate": 0.1082
+        },
+        "normal": {
+          "n": 384,
+          "mismatch": 15,
+          "mismatch_rate": 0.0391
+        },
+        "privacy": {
+          "n": 139,
+          "mismatch": 10,
+          "mismatch_rate": 0.0719
+        }
+      },
+      "label_vs_template_truth": {
+        "abuse": {
+          "abuse": 153,
+          "ad": 5,
+          "normal": 9,
+          "privacy": 3
+        },
+        "ad": {
+          "abuse": 9,
+          "ad": 173,
+          "normal": 4,
+          "privacy": 4
+        },
+        "normal": {
+          "abuse": 15,
+          "ad": 13,
+          "normal": 369,
+          "privacy": 3
+        },
+        "privacy": {
+          "abuse": 6,
+          "ad": 3,
+          "normal": 2,
+          "privacy": 129
+        }
+      }
+    },
+    "unique_texts": 121,
+    "duplicate_texts": 779
+  },
+  "context": {
+    "rows": 5290,
+    "is_evening": {
+      "count": 1333,
+      "rate": 0.252
+    },
+    "evening_definition": "hour >= 18",
+    "hour": {
+      "00": 227,
+      "01": 236,
+      "02": 210,
+      "03": 220,
+      "04": 210,
+      "05": 214,
+      "06": 219,
+      "07": 222,
+      "08": 187,
+      "09": 223,
+      "10": 225,
+      "11": 214,
+      "12": 231,
+      "13": 223,
+      "14": 249,
+      "15": 225,
+      "16": 205,
+      "17": 217,
+      "18": 222,
+      "19": 215,
+      "20": 221,
+      "21": 214,
+      "22": 221,
+      "23": 240
+    },
+    "aligned_with_interactions": true,
+    "misaligned_rows": 0,
+    "is_evening_inconsistent_rows": 0,
+    "evening_rate_excluding_noise_note": "上下文表未携带 is_noise, 该比例按全部交互计"
+  }
+}
