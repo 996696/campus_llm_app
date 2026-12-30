@@ -12,25 +12,42 @@ header{padding:18px 22px;border-bottom:1px solid var(--line);display:flex;gap:14
 header h1{font-size:17px;margin:0;font-weight:600}
 .badge{font-size:12px;color:var(--dim);border:1px solid var(--line);padding:2px 8px;border-radius:999px}
 main{max-width:1080px;margin:0 auto;padding:22px;display:grid;gap:18px}
-section{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+section{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;min-width:0}
 section h2{font-size:14px;margin:0 0 12px;color:var(--dim);font-weight:600;letter-spacing:.04em}
 .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
 input,select{background:#0f1216;border:1px solid var(--line);color:var(--fg);border-radius:8px;padding:9px 11px;font-size:14px;flex:1;min-width:180px}
 button{background:var(--acc);color:#fff;border:0;border-radius:8px;padding:9px 16px;font-size:14px;cursor:pointer}
+button:disabled{opacity:.5;cursor:not-allowed}
 button.ghost{background:transparent;border:1px solid var(--line);color:var(--fg)}
 .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
-.card{border:1px solid var(--line);border-radius:10px;padding:12px 14px;background:#12161b}
-.card .t{font-weight:600;margin-bottom:4px}
+.card{border:1px solid var(--line);border-radius:10px;padding:12px 14px;background:#12161b;min-width:0}
+.card .t{font-weight:600;margin-bottom:4px;overflow-wrap:anywhere}
 .card .m{font-size:12px;color:var(--dim)}
-.card .r{font-size:13px;margin-top:8px;color:#cfd6e2;border-left:2px solid var(--acc);padding-left:8px}
+.card .r{font-size:13px;margin-top:8px;color:#cfd6e2;border-left:2px solid var(--acc);padding-left:8px;overflow-wrap:anywhere}
+.card .ev{font-size:11.5px;color:var(--dim);margin-top:6px;line-height:1.5;overflow-wrap:anywhere}
+.card .llm{font-size:12px;color:#9db4d8;margin-top:6px}
+.tablewrap{overflow-x:auto}
 table{width:100%;border-collapse:collapse;font-size:13px}
-th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line)}
-th{color:var(--dim);font-weight:600}
-.tag{font-size:12px;padding:1px 7px;border-radius:6px;border:1px solid}
+th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--dim);font-weight:600;white-space:nowrap}
+td{overflow-wrap:anywhere}
+.tag{font-size:12px;padding:1px 7px;border-radius:6px;border:1px solid;white-space:nowrap}
 .tag.normal{color:var(--ok);border-color:var(--ok)}
 .tag.ad{color:var(--warn);border-color:var(--warn)}
 .tag.abuse,.tag.privacy{color:var(--bad);border-color:var(--bad)}
+.tag.user{color:var(--acc);border-color:var(--acc)}
 .muted{color:var(--dim);font-size:13px}
+mark{background:#4c8dff33;color:#cfe0ff;border-radius:3px;padding:0 2px}
+.err{color:var(--bad);font-size:13px}
+@media (max-width:640px){
+  header{padding:14px 14px}
+  main{padding:12px;gap:12px}
+  section{padding:12px 12px;border-radius:10px}
+  .cards{grid-template-columns:1fr}
+  input,select{min-width:0;flex:1 1 100%}
+  button{flex:1 1 auto}
+  .hide-sm{display:none}
+}
 </style>
 </head>
 <body>
@@ -42,14 +59,14 @@ th{color:var(--dim);font-weight:600}
   <section>
     <h2>身份</h2>
     <div class="row">
-      <input id="uid" value="u0001" placeholder="用户编号 u0001"/>
+      <input id="uid" value="u0030" placeholder="用户编号 u0001 - u0320" autocomplete="off"/>
       <button onclick="login()">进入社群</button>
       <span class="muted" id="who"></span>
     </div>
   </section>
 
   <section>
-    <h2>发布内容（先审核，再进推荐池）</h2>
+    <h2>发布内容（先审核，通过后进入推荐池）</h2>
     <div class="row">
       <input id="txt" placeholder="说点什么，例如：今晚七点图书馆自习，有人一起吗"/>
       <button onclick="publish()">发布</button>
@@ -60,28 +77,117 @@ th{color:var(--dim);font-weight:600}
   <section>
     <h2>推荐流</h2>
     <div class="row" style="margin-bottom:12px">
-      <select id="k"><option>5</option><option selected>10</option><option>20</option></select>
+      <select id="k"><option value="5">5 条</option><option value="10" selected>10 条</option><option value="20">20 条</option></select>
       <button onclick="rec()">刷新推荐</button>
       <span class="muted">每条推荐都附带可核验的理由</span>
     </div>
-    <div class="cards" id="recs"></div>
+    <div class="cards" id="recs"><div class="muted">登录后查看推荐</div></div>
   </section>
 
   <section>
     <h2>审核记录</h2>
-    <table><thead><tr><th>内容</th><th>标签</th><th>置信度</th><th>证据</th></tr></thead>
-    <tbody id="logs"></tbody></table>
+    <div class="tablewrap">
+      <table><thead><tr><th>内容</th><th>标签</th><th>置信度</th><th>证据</th><th class="hide-sm">来源</th></tr></thead>
+      <tbody id="logs"><tr><td colspan="5" class="muted">暂无记录</td></tr></tbody></table>
+    </div>
   </section>
 </main>
 <script>
-const $=s=>document.querySelector(s);
-async function api(u,o){const r=await fetch(u,o);if(!r.ok)throw new Error((await r.json()).detail||r.status);return r.json();}
-async function stats(){const s=await api('/api/stats');$('#stat').textContent=`${s.users} 用户 · ${s.items} 内容 · ${s.interactions} 交互 · ${s.llm_model}`;}
-async function login(){const uid=$('#uid').value.trim();try{const r=await api('/api/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({user_id:uid})});$('#who').textContent='当前：'+r.name;rec();}catch(e){alert(e.message);}}
-async function publish(){const t=$('#txt').value.trim();if(!t)return;try{const r=await api('/api/publish',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text:t})});$('#auditBox').innerHTML=`审核结果 <span class="tag ${r.audit.label}">${r.audit.label}</span> 置信度 ${r.audit.confidence} · 证据「${r.audit.evidence}」 · ${r.published?'已发布':'已拦截'}`;$('#txt').value='';logs();}catch(e){alert(e.message);}}
-async function rec(){const uid=$('#uid').value.trim(),k=$('#k').value;try{const list=await api(`/api/recommend?user_id=${uid}&k=${k}`);$('#recs').innerHTML=list.length?list.map(x=>`<div class="card"><div class="t">${x.title}</div><div class="m">${x.category} · 分数 ${x.score}</div><div class="r">${x.reason}</div></div>`).join(''):'<div class="muted">暂无推荐</div>';}catch(e){$('#recs').innerHTML=`<div class="muted">${e.message}</div>`;}}
-async function logs(){const l=await api('/api/audit?limit=15');$('#logs').innerHTML=l.slice().reverse().map(x=>`<tr><td>${x.text.slice(0,26)}</td><td><span class="tag ${x.label}">${x.label}</span></td><td>${x.confidence}</td><td class="muted">${x.evidence}</td></tr>`).join('');}
-stats();logs();setInterval(stats,15000);
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+// 证据高亮: 只拼接经过转义的文本, 不把原文/模型输出当 HTML 解析(B13 XSS 修复)
+function highlight(text, evidence, span){
+  if (!evidence || !Array.isArray(span) || span.length !== 2) return esc(text);
+  const [a, b] = span;
+  if (a < 0 || b > text.length || a >= b || text.slice(a, b) !== evidence) return esc(text);
+  return esc(text.slice(0, a)) + '<mark>' + esc(evidence) + '</mark>' + esc(text.slice(b));
+}
+
+async function api(u, o){
+  let r;
+  try { r = await fetch(u, o); } catch (e) { throw new Error('网络异常，请稍后重试'); }
+  let body = null;
+  try { body = await r.json(); } catch (e) { /* 非 JSON 响应 */ }
+  if (!r.ok) throw new Error((body && body.detail) ? (typeof body.detail === 'string' ? body.detail : JSON.stringify(body.detail)) : ('请求失败 ' + r.status));
+  return body;
+}
+
+async function stats(){
+  try{
+    const s = await api('/api/stats');
+    $('#stat').textContent = `${s.users} 用户 · ${s.items} 内容 · ${s.interactions} 交互 · 模型 ${s.llm_model} · 缓存 ${s.cache_size}`;
+  }catch(e){ $('#stat').textContent = '服务状态获取失败'; }
+}
+
+async function login(){
+  const uid = $('#uid').value.trim();
+  if (!uid) return;
+  try{
+    const r = await api('/api/login', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({user_id: uid})});
+    sessionStorage.setItem('uid', uid);
+    $('#who').textContent = '当前：' + r.name;
+    rec();
+  }catch(e){ $('#who').innerHTML = `<span class="err">${esc(e.message)}</span>`; $('#recs').innerHTML = ''; }
+}
+
+async function publish(){
+  const t = $('#txt').value.trim();
+  if (!t) return;
+  try{
+    const r = await api('/api/publish', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({text: t})});
+    const a = r.audit;
+    const ev = a.evidence ? ` · 证据「${highlight(t, a.evidence, a.evidence_span)}」` : '';
+    const fb = a.fallback ? ` · <span class="err">规则降级(${esc(a.model)})</span>` : '';
+    $('#auditBox').innerHTML = `审核结果 <span class="tag ${esc(a.label)}">${esc(a.label)}</span> 置信度 ${esc(a.confidence)}${ev}${fb} · ${r.published ? '已发布并进入推荐池' : '已拦截'}`;
+    $('#txt').value = '';
+    logs(); stats();
+    if (r.published) rec();   // 新内容入池, 刷新推荐流即可看到
+  }catch(e){ $('#auditBox').innerHTML = `<span class="err">发布失败：${esc(e.message)}</span>`; }
+}
+
+function renderRec(list){
+  if (!list || !list.length) return '<div class="muted">暂无推荐（可能已读完全部内容）</div>';
+  return list.map(x => {
+    const ev = x.reason_evidence || {};
+    const chip = ev.pool ? '新发布内容 · 审核通过'
+      : `历史交互 ${esc(ev.user_interactions)} 条 · 同道 ${esc(ev.category_interactions)} 条 · 占比 ${(Number(ev.category_share||0)*100).toFixed(0)}% · 依据 ${esc((ev.based_on||[]).join('、')||'无')}`;
+    const score = (x.score === null || x.score === undefined) ? '新发布' : `分数 ${esc(x.score)}`;
+    return `<div class="card"><div class="t">${esc(x.title)}</div><div class="m">${esc(x.category)} · ${score}</div>`
+      + `<div class="r">${esc(x.reason)}</div><div class="ev">${chip}</div>`
+      + `<div class="llm">模型润色：${esc(x.llm_explain)}</div></div>`;
+  }).join('');
+}
+
+async function rec(){
+  const uid = $('#uid').value.trim(), k = $('#k').value;
+  $('#recs').innerHTML = '<div class="muted">加载中…</div>';
+  try{
+    const list = await api(`/api/recommend?user_id=${encodeURIComponent(uid)}&k=${encodeURIComponent(k)}`);
+    $('#recs').innerHTML = renderRec(list);
+    stats();
+  }catch(e){ $('#recs').innerHTML = `<div class="err">加载失败：${esc(e.message)}</div>`; }
+}
+
+async function logs(){
+  try{
+    const l = await api('/api/audit?limit=15');
+    $('#logs').innerHTML = l.length ? l.slice().reverse().map(x =>
+      `<tr><td>${esc(x.text)}</td><td><span class="tag ${esc(x.label)}">${esc(x.label)}</span></td>`
+      + `<td>${esc(x.confidence)}</td><td class="muted">${x.evidence ? esc(x.evidence) : '—'}</td>`
+      + `<td class="hide-sm muted">${x.fallback ? '规则降级' : esc(x.model)}</td></tr>`).join('')
+      : '<tr><td colspan="5" class="muted">暂无记录</td></tr>';
+  }catch(e){ $('#logs').innerHTML = `<tr><td colspan="5" class="err">${esc(e.message)}</td></tr>`; }
+}
+
+(function init(){
+  const saved = sessionStorage.getItem('uid');
+  if (saved) $('#uid').value = saved;
+  stats(); logs(); 
+  // 仅当用户此前登录过同一编号时自动恢复会话
+  if (saved) login();
+  setInterval(stats, 15000);
+})();
 </script>
 </body>
 </html>
