@@ -96,11 +96,14 @@ class LLMClient:
         if "解释生成器" in system:
             m = re.search(r"依据: (.+)$", text)
             return f"因为你关注{m.group(1) if m else '相关内容'}，所以为你推荐。"
-        label = "ad" if re.search(r"微信|代写|刷单|返利|代理", text) else \
-                "abuse" if re.search(r"脑子|笑死|滚|丢人|配", text) else \
-                "privacy" if re.search(r"身份证|手机号|住址|钥匙", text) else "normal"
-        return json.dumps({"label": label, "confidence": 0.62,
-                           "evidence": extract_evidence(text, label)[0]})
+        # 优先级: ad > privacy > abuse > normal; 去掉会被 privacy 文本误命中的单字「配」
+        for label in ("ad", "privacy", "abuse"):
+            if KEYWORD_PAT[label].search(text):
+                ev, _ = extract_evidence(text, label)
+                return json.dumps({"label": label, "confidence": 0.9,
+                                   "evidence": ev}, ensure_ascii=False)
+        return json.dumps({"label": "normal", "confidence": 0.8, "evidence": ""},
+                          ensure_ascii=False)
 
     # ---------- 业务方法 ----------
     def moderate(self, text):
