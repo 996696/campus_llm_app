@@ -22,7 +22,7 @@
       "l2": 0.01,
       "accuracy": 0.9111,
       "macro_f1": 0.8999,
-      "sec": 0.64
+      "sec": 0.62
     },
     {
       "model": "logreg",
@@ -38,7 +38,7 @@
       "l2": 0.001,
       "accuracy": 0.9111,
       "macro_f1": 0.8999,
-      "sec": 0.66
+      "sec": 0.62
     },
     {
       "model": "logreg",
@@ -46,7 +46,7 @@
       "l2": 0.01,
       "accuracy": 0.9111,
       "macro_f1": 0.8999,
-      "sec": 0.64
+      "sec": 0.63
     },
     {
       "model": "logreg",
@@ -54,7 +54,7 @@
       "l2": 0.1,
       "accuracy": 0.9111,
       "macro_f1": 0.8999,
-      "sec": 0.63
+      "sec": 0.68
     },
     {
       "model": "nb",
@@ -67,14 +67,14 @@
       "k": 5,
       "accuracy": 0.9067,
       "macro_f1": 0.8951,
-      "sec": 0.17
+      "sec": 0.18
     },
     {
       "model": "knn",
       "k": 9,
       "accuracy": 0.9067,
       "macro_f1": 0.8951,
-      "sec": 0.19
+      "sec": 0.17
     },
     {
       "model": "tree",

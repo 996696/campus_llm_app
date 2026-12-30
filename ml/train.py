@@ -33,10 +33,11 @@ def _md(name, lines):
         f.write("\n".join(lines) + "\n")
 
 
-def metrics(y, p):
+def metrics(y, p, labels=None):
+    """Accuracy + Macro-F1; labels 显式给出全部类别, 预测多出的类也计入宏平均。"""
     acc = float((y == p).mean())
     f1s = []
-    for c in set(y):
+    for c in (labels if labels is not None else sorted(set(y))):
         tp = int(((y == c) & (p == c)).sum())
         fp = int(((y != c) & (p == c)).sum())
         fn = int(((y == c) & (p != c)).sum())
@@ -61,7 +62,7 @@ def run_supervised(d):
             kw = dict(zip(keys, combo))
             t0 = time.time()
             m = SV.MODELS[name](**kw).fit(Xtr, ytr)
-            mt = metrics(yte, m.predict(Xte))
+            mt = metrics(yte, m.predict(Xte), range(len(labels)))
             rows.append({"model": name, **kw, **mt, "sec": round(time.time() - t0, 2)})
     rows.sort(key=lambda r: -r["macro_f1"])
     _dump("supervised", {"labels": labels, "n_train": len(tr), "n_test": len(te),
@@ -142,14 +143,32 @@ def run_recommend(d, epochs=40):
                       for k, v in out.items()])
 
 
-def run_llm(d):
+def sample_texts(texts_all, n=200, seed=42):
+    """B13: 固定种子按标签分层抽 n 条, 避免直接取前 n 条带来的构成偏差。"""
+    rng = np.random.default_rng(seed)
+    by_label = {}
+    for i, t in enumerate(texts_all):
+        by_label.setdefault(t["label"], []).append(i)
+    total = len(texts_all)
+    idx = []
+    for lab in sorted(by_label):
+        pool = by_label[lab]
+        cnt = int(round(n * len(pool) / total))
+        idx += list(rng.choice(pool, size=cnt, replace=False))
+    return [texts_all[i] for i in idx]
+
+
+def run_llm(d, n=200, seed=42):
     cli = llm_client.LLMClient()
-    texts = d["texts"][:200]
+    texts = sample_texts(d["texts"], n=n, seed=seed)
+    comp = {}
+    for t in texts:
+        comp[t["label"]] = comp.get(t["label"], 0) + 1
     t0 = time.time()
     preds = [cli.moderate(t["text"]) for t in texts]
     y = np.array([t["label"] for t in texts])
     p = np.array([r["label"] for r in preds])
-    mt = metrics(y, p)
+    mt = metrics(y, p, sorted(comp))
     ev_ok = sum(1 for t, r in zip(texts, preds)
                 if r["evidence"] and r["evidence"] in t["text"])
     out = {"backend": cli.backend, "model": cli.model, **mt,
@@ -160,7 +179,8 @@ def run_llm(d):
                 f"- 后端: {cli.backend} / 模型: {cli.model}",
                 f"- Accuracy: {mt['accuracy']}, Macro-F1: {mt['macro_f1']}",
                 f"- 证据片段可在原文中回溯: {ev_ok}/{len(texts)}",
-                f"- 200 条耗时: {out['sec']}s"])
+                f"- 抽样: 固定种子 {seed} 分层抽 {len(texts)} 条, 构成 {comp}",
+                f"- {len(texts)} 条耗时: {out['sec']}s"])
 
 
 def main():

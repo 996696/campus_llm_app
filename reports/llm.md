@@ -1,6 +1,7 @@
 # 大模型审核模块基线
 
 - 后端: mock / 模型: mock-rules-v1
-- Accuracy: 0.92, Macro-F1: 0.9147
+- Accuracy: 0.905, Macro-F1: 0.8889
 - 证据片段可在原文中回溯: 114/200
+- 抽样: 固定种子 42 分层抽 200 条, 构成 {'abuse': 38, 'ad': 42, 'normal': 89, 'privacy': 31}
 - 200 条耗时: 0.0s
