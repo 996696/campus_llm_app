@@ -66,6 +66,30 @@ def extract_evidence(text, label, window=6):
     return frag, [s, e]
 
 
+VALID_LABELS = ("normal", "ad", "abuse", "privacy")
+
+
+def parse_json_obj(raw):
+    """稳健解析模型输出: 去掉 ```json 围栏, 截取首个 { 到末个 }, 校验为 dict。
+
+    任何失败都返回 None, 由调用方决定重试或降级, 不做静默的「当 normal 放行」。
+    """
+    if not isinstance(raw, str):
+        return None
+    s = raw.strip()
+    if s.startswith("```"):
+        s = re.sub(r"^```[A-Za-z]*\s*", "", s)
+        s = re.sub(r"```\s*$", "", s).strip()
+    i, j = s.find("{"), s.rfind("}")
+    if i < 0 or j <= i:
+        return None
+    try:
+        obj = json.loads(s[i:j + 1])
+    except (ValueError, TypeError):
+        return None
+    return obj if isinstance(obj, dict) else None
+
+
 class LLMClient:
     def __init__(self, backend=None, base_url=None, model=None, api_key=None):
         self.backend = (backend or os.getenv("LLM_BACKEND", "mock")).lower()
@@ -74,10 +98,13 @@ class LLMClient:
         self.model = model or os.getenv("LLM_MODEL") or default_model
         self.api_key = api_key or os.getenv("LLM_API_KEY", "EMPTY")
         self.calls = 0
+        self.parse_failures = 0          # 模型输出不是合法 JSON / 字段非法 的累计次数
+        self.last_chat_fallback = False  # 最近一次 chat 是否因网络失败降级为规则替身
 
     # ---------- 低层 ----------
     def chat(self, messages, temperature=0.2, max_tokens=512):
         self.calls += 1
+        self.last_chat_fallback = False
         if self.backend == "mock":
             return self._mock(messages)
         payload = {"model": self.model, "messages": messages,
@@ -85,8 +112,9 @@ class LLMClient:
         try:
             data = _post_json(f"{self.base_url}/chat/completions", payload, self.api_key)
             return data["choices"][0]["message"]["content"]
-        except (urllib.error.URLError, TimeoutError, KeyError, ValueError):
-            # 线上模型不可用时自动降级, 保证课堂演示不中断
+        except (urllib.error.URLError, TimeoutError, KeyError, ValueError, OSError):
+            # 线上模型不可用时自动降级为规则替身, 并打上标记供上层识别
+            self.last_chat_fallback = True
             return self._mock(messages)
 
     def _mock(self, messages):
@@ -106,22 +134,53 @@ class LLMClient:
                           ensure_ascii=False)
 
     # ---------- 业务方法 ----------
-    def moderate(self, text):
-        """输出严格 JSON: label / confidence / evidence。"""
-        raw = self.chat([
-            {"role": "system", "content": "你是校园社群内容审核员, 只输出 JSON, "
-                                          "字段为 label(normal/ad/abuse/privacy), "
-                                          "confidence(0-1), evidence(原文片段)。"},
-            {"role": "user", "content": text},
-        ])
-        try:
-            obj = json.loads(raw[raw.index("{"): raw.rindex("}") + 1])
-        except (ValueError, json.JSONDecodeError):
-            obj = {"label": "normal", "confidence": 0.0, "evidence": ""}
-        ev, span = extract_evidence(text, obj.get("label", "normal"))
-        obj["evidence"], obj["evidence_span"] = ev, span
-        obj["evidence_verified"] = bool(ev) and ev in text
-        return obj
+    def moderate(self, text, max_retry=2):
+        """结构化审核: 固定 schema + 解析校验 + 失败重试 + 规则降级。"""
+        system = ("你是校园社群内容审核员, 只输出 JSON, 字段为 "
+                  "label(normal/ad/abuse/privacy), confidence(0-1), evidence(原文片段)。")
+        for attempt in range(1, max_retry + 2):
+            user = text
+            if attempt > 1:
+                user = ("上次输出不是合法 JSON 或字段不完整。请只输出一个 JSON 对象, "
+                        "字段 label(normal/ad/abuse/privacy)、confidence(0-1)、"
+                        "evidence(原文片段), 不要任何解释:\n" + text)
+            raw = self.chat([{"role": "system", "content": system},
+                             {"role": "user", "content": user}],
+                            temperature=0.0, max_tokens=128)
+            degraded = self.last_chat_fallback
+            obj = parse_json_obj(raw)
+            if obj is None or obj.get("label") not in VALID_LABELS:
+                self.parse_failures += 1
+                continue
+            try:
+                conf = max(0.0, min(1.0, float(obj.get("confidence", 0.0))))
+            except (TypeError, ValueError):
+                conf = 0.0
+            label = obj["label"]
+            ev, span = extract_evidence(text, label)
+            # 模型给的 evidence 只有在「确实是原文子串且覆盖命中词」时才采用
+            model_ev = obj.get("evidence") if isinstance(obj.get("evidence"), str) else ""
+            pat = KEYWORD_PAT.get(label)
+            if label == "normal":
+                ev, span = "", None
+            elif model_ev and model_ev in text and pat and pat.search(model_ev):
+                s = text.find(model_ev)
+                ev, span = model_ev, [s, s + len(model_ev)]
+            return {"label": label, "confidence": round(conf, 3),
+                    "evidence": ev, "evidence_span": span,
+                    "evidence_verified": bool(ev) and ev in text,
+                    "backend": self.backend,
+                    "model": PROFILES["mock"][1] if degraded else self.model,
+                    "attempts": attempt, "fallback": bool(degraded)}
+        # 重试耗尽: 走规则降级, 仍然返回合法 schema (不把解析失败静默当 normal 放行)
+        rule = json.loads(self._mock([{"role": "user", "content": text}]))
+        ev = rule.get("evidence", "")
+        span = [text.find(ev), text.find(ev) + len(ev)] if ev and ev in text else None
+        return {"label": rule["label"], "confidence": rule["confidence"],
+                "evidence": ev, "evidence_span": span,
+                "evidence_verified": bool(ev) and ev in text,
+                "backend": self.backend, "model": "rule-fallback",
+                "attempts": max_retry + 1, "fallback": True}
 
     def explain(self, user_id, item_title, reason):
         """把推荐依据改写成一句面向用户的解释。"""
