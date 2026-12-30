@@ -1,0 +1,552 @@
+{
+  "meta": {
+    "script": "experiments/exp_socialmf.py",
+    "generated_at": "2026-12-30 21:33:36",
+    "python": "3.11.9",
+    "numpy": "2.4.6",
+    "elapsed_sec": 27.74
+  },
+  "protocol": {
+    "data": "data/*.csv, R=ml.data.build_matrix(drop_noise=True) 320×60",
+    "split": "_leave_out(R, ratio=0.2, seed=42) (ml/train.py)",
+    "epochs": 40,
+    "k": 16,
+    "lr": 0.01,
+    "lam": 0.05,
+    "seed": 42,
+    "social_protect_beta": 5.0,
+    "cold_definition": "训练集交互数 < 3 的用户",
+    "cold_users": 26,
+    "cold_train_inter_hist": {
+      "0": 1,
+      "1": 10,
+      "2": 15
+    },
+    "neighbor_distance": "对每个冷用户取其社交邻居 j(W_ij>0), 计算 ||p_i-p_j|| 的算术平均, 再对冷用户取平均; weighted 版本按 W_ij 加权",
+    "blend_cold_start": "ml.recommend.blend_cold_start: 冷用户行 = z(S[i]) + gamma*z((W@Rtr)[i]), 非冷用户行不变",
+    "alpha_scan": {
+      "alphas": [
+        0.2,
+        0.6,
+        1.0,
+        2.0
+      ],
+      "cold_protect": [
+        false,
+        true
+      ]
+    },
+    "gammas": [
+      0.3,
+      1.0,
+      3.0,
+      10.0
+    ]
+  },
+  "reconcile_recommend_json": {
+    "reference_file": "reports/recommend.json#socialmf",
+    "reference": {
+      "p@10": 0.1531,
+      "r@10": 0.5349,
+      "cold_p@10": 0.0115,
+      "cold_users": 26
+    },
+    "matches_after_fix": true
+  },
+  "table_a_reproduce": [
+    {
+      "key": "popularity",
+      "label": "Popularity(热门基线)",
+      "p@10": 0.1112,
+      "r@10": 0.3886,
+      "cold_p@10": 0.0192,
+      "cold_hits": 5,
+      "cold_users": 26,
+      "neighbor_dist_mean": null,
+      "neighbor_dist_weighted": null,
+      "sec": 0.0,
+      "note": "按训练集物品交互数降序推荐, 无个性化"
+    },
+    {
+      "key": "itemknn",
+      "label": "ItemKNN(topk=30)",
+      "p@10": 0.1875,
+      "r@10": 0.655,
+      "cold_p@10": 0.0385,
+      "cold_hits": 10,
+      "cold_users": 26,
+      "neighbor_dist_mean": null,
+      "neighbor_dist_weighted": null,
+      "sec": 0.0,
+      "note": "物品余弦相似度协同过滤, 强基线"
+    },
+    {
+      "key": "mf",
+      "label": "MF(k=16, epochs=40)",
+      "p@10": 0.1506,
+      "r@10": 0.5262,
+      "cold_p@10": 0.0115,
+      "cold_hits": 3,
+      "cold_users": 26,
+      "neighbor_dist_mean": 0.6318,
+      "neighbor_dist_weighted": 0.6319,
+      "sec": 2.02,
+      "note": "无社交正则, 冷用户向量基本停在随机初始化附近"
+    },
+    {
+      "key": "socialmf_fixed",
+      "label": "SocialMF 修正版(alpha=0.6, 无冷保护)",
+      "p@10": 0.1547,
+      "r@10": 0.5404,
+      "cold_p@10": 0.0115,
+      "cold_hits": 3,
+      "cold_users": 26,
+      "neighbor_dist_mean": 0.5071,
+      "neighbor_dist_weighted": 0.5063,
+      "sec": 2.65,
+      "note": "B4 修正后: P_i -= lr*alpha_i*diff, diff 按度 D_i 归一化"
+    },
+    {
+      "key": "socialmf_fixed_protect",
+      "label": "SocialMF 修正版+冷保护(alpha=0.6, beta=5)",
+      "p@10": 0.1531,
+      "r@10": 0.5349,
+      "cold_p@10": 0.0115,
+      "cold_hits": 3,
+      "cold_users": 26,
+      "neighbor_dist_mean": 0.586,
+      "neighbor_dist_weighted": 0.5856,
+      "sec": 2.59,
+      "note": "ml/train.py 现行默认口径, 应与 reports/recommend.json 的 socialmf 一致"
+    },
+    {
+      "key": "socialmf_signbug",
+      "label": "SocialMF 符号错误复刻版(108935a, alpha=0.6)",
+      "p@10": 0.1225,
+      "r@10": 0.4279,
+      "cold_p@10": 0.0231,
+      "cold_hits": 6,
+      "cold_users": 26,
+      "neighbor_dist_mean": 2.1866,
+      "neighbor_dist_weighted": 2.2246,
+      "sec": 2.5,
+      "note": "仅诊断用: P_i += lr*alpha*diff 且 diff 不除度 → 梯度上升, 把好友向量推离"
+    }
+  ],
+  "table_b_alpha_scan": [
+    {
+      "alpha": 0.2,
+      "cold_protect": false,
+      "p@10": 0.1516,
+      "r@10": 0.5295,
+      "cold_p@10": 0.0115,
+      "cold_hits": 3,
+      "cold_users": 26,
+      "neighbor_dist_mean": 0.5872,
+      "neighbor_dist_weighted": 0.587,
+      "sec": 2.62
+    },
+    {
+      "alpha": 0.2,
+      "cold_protect": true,
+      "p@10": 0.1503,
+      "r@10": 0.5251,
+      "cold_p@10": 0.0115,
+      "cold_hits": 3,
+      "cold_users": 26,
+      "neighbor_dist_mean": 0.617,
+      "neighbor_dist_weighted": 0.6169,
+      "sec": 2.54
+    },
+    {
+      "alpha": 0.6,
+      "cold_protect": false,
+      "p@10": 0.1547,
+      "r@10": 0.5404,
+      "cold_p@10": 0.0115,
+      "cold_hits": 3,
+      "cold_users": 26,
+      "neighbor_dist_mean": 0.5071,
+      "neighbor_dist_weighted": 0.5063,
+      "sec": 2.65
+    },
+    {
+      "alpha": 0.6,
+      "cold_protect": true,
+      "p@10": 0.1531,
+      "r@10": 0.5349,
+      "cold_p@10": 0.0115,
+      "cold_hits": 3,
+      "cold_users": 26,
+      "neighbor_dist_mean": 0.586,
+      "neighbor_dist_weighted": 0.5856,
+      "sec": 2.59
+    },
+    {
+      "alpha": 1.0,
+      "cold_protect": false,
+      "p@10": 0.1616,
+      "r@10": 0.5644,
+      "cold_p@10": 0.0115,
+      "cold_hits": 3,
+      "cold_users": 26,
+      "neighbor_dist_mean": 0.4414,
+      "neighbor_dist_weighted": 0.4402,
+      "sec": 2.66
+    },
+    {
+      "alpha": 1.0,
+      "cold_protect": true,
+      "p@10": 0.1553,
+      "r@10": 0.5426,
+      "cold_p@10": 0.0115,
+      "cold_hits": 3,
+      "cold_users": 26,
+      "neighbor_dist_mean": 0.5581,
+      "neighbor_dist_weighted": 0.5573,
+      "sec": 2.41
+    },
+    {
+      "alpha": 2.0,
+      "cold_protect": false,
+      "p@10": 0.1647,
+      "r@10": 0.5753,
+      "cold_p@10": 0.0154,
+      "cold_hits": 4,
+      "cold_users": 26,
+      "neighbor_dist_mean": 0.3223,
+      "neighbor_dist_weighted": 0.3206,
+      "sec": 2.65
+    },
+    {
+      "alpha": 2.0,
+      "cold_protect": true,
+      "p@10": 0.1641,
+      "r@10": 0.5731,
+      "cold_p@10": 0.0115,
+      "cold_hits": 3,
+      "cold_users": 26,
+      "neighbor_dist_mean": 0.499,
+      "neighbor_dist_weighted": 0.4977,
+      "sec": 2.82
+    }
+  ],
+  "table_c_improve": {
+    "base_default": {
+      "alpha": 0.6,
+      "cold_protect": true
+    },
+    "base_best": {
+      "alpha": 2.0,
+      "cold_protect": false,
+      "p@10": 0.1647,
+      "r@10": 0.5753,
+      "cold_p@10": 0.0154,
+      "cold_hits": 4
+    },
+    "rows": [
+      {
+        "key": "socialmf_default_blend_g0.3",
+        "kind": "blend",
+        "base": "socialmf_default",
+        "gamma": 0.3,
+        "base_config": {
+          "alpha": 0.6,
+          "cold_protect": true
+        },
+        "p@10": 0.1538,
+        "r@10": 0.5371,
+        "cold_p@10": 0.0192,
+        "cold_hits": 5,
+        "cold_users": 26,
+        "neighbor_dist_mean": 0.586,
+        "neighbor_dist_weighted": 0.5856,
+        "note": "冷用户行 = z(S)+0.3*z(W@R), 非冷用户不变"
+      },
+      {
+        "key": "socialmf_default_blend_g1.0",
+        "kind": "blend",
+        "base": "socialmf_default",
+        "gamma": 1.0,
+        "base_config": {
+          "alpha": 0.6,
+          "cold_protect": true
+        },
+        "p@10": 0.1541,
+        "r@10": 0.5382,
+        "cold_p@10": 0.0231,
+        "cold_hits": 6,
+        "cold_users": 26,
+        "neighbor_dist_mean": 0.586,
+        "neighbor_dist_weighted": 0.5856,
+        "note": "冷用户行 = z(S)+1.0*z(W@R), 非冷用户不变"
+      },
+      {
+        "key": "socialmf_default_blend_g3.0",
+        "kind": "blend",
+        "base": "socialmf_default",
+        "gamma": 3.0,
+        "base_config": {
+          "alpha": 0.6,
+          "cold_protect": true
+        },
+        "p@10": 0.1541,
+        "r@10": 0.5382,
+        "cold_p@10": 0.0231,
+        "cold_hits": 6,
+        "cold_users": 26,
+        "neighbor_dist_mean": 0.586,
+        "neighbor_dist_weighted": 0.5856,
+        "note": "冷用户行 = z(S)+3.0*z(W@R), 非冷用户不变"
+      },
+      {
+        "key": "socialmf_default_blend_g10.0",
+        "kind": "blend",
+        "base": "socialmf_default",
+        "gamma": 10.0,
+        "base_config": {
+          "alpha": 0.6,
+          "cold_protect": true
+        },
+        "p@10": 0.1544,
+        "r@10": 0.5393,
+        "cold_p@10": 0.0269,
+        "cold_hits": 7,
+        "cold_users": 26,
+        "neighbor_dist_mean": 0.586,
+        "neighbor_dist_weighted": 0.5856,
+        "note": "冷用户行 = z(S)+10.0*z(W@R), 非冷用户不变"
+      },
+      {
+        "key": "socialmf_best_alpha_blend_g0.3",
+        "kind": "blend",
+        "base": "socialmf_best_alpha",
+        "gamma": 0.3,
+        "base_config": {
+          "alpha": 2.0,
+          "cold_protect": false
+        },
+        "p@10": 0.165,
+        "r@10": 0.5764,
+        "cold_p@10": 0.0192,
+        "cold_hits": 5,
+        "cold_users": 26,
+        "neighbor_dist_mean": 0.3223,
+        "neighbor_dist_weighted": 0.3206,
+        "note": "冷用户行 = z(S)+0.3*z(W@R), 非冷用户不变"
+      },
+      {
+        "key": "socialmf_best_alpha_blend_g1.0",
+        "kind": "blend",
+        "base": "socialmf_best_alpha",
+        "gamma": 1.0,
+        "base_config": {
+          "alpha": 2.0,
+          "cold_protect": false
+        },
+        "p@10": 0.165,
+        "r@10": 0.5764,
+        "cold_p@10": 0.0192,
+        "cold_hits": 5,
+        "cold_users": 26,
+        "neighbor_dist_mean": 0.3223,
+        "neighbor_dist_weighted": 0.3206,
+        "note": "冷用户行 = z(S)+1.0*z(W@R), 非冷用户不变"
+      },
+      {
+        "key": "socialmf_best_alpha_blend_g3.0",
+        "kind": "blend",
+        "base": "socialmf_best_alpha",
+        "gamma": 3.0,
+        "base_config": {
+          "alpha": 2.0,
+          "cold_protect": false
+        },
+        "p@10": 0.1653,
+        "r@10": 0.5775,
+        "cold_p@10": 0.0231,
+        "cold_hits": 6,
+        "cold_users": 26,
+        "neighbor_dist_mean": 0.3223,
+        "neighbor_dist_weighted": 0.3206,
+        "note": "冷用户行 = z(S)+3.0*z(W@R), 非冷用户不变"
+      },
+      {
+        "key": "socialmf_best_alpha_blend_g10.0",
+        "kind": "blend",
+        "base": "socialmf_best_alpha",
+        "gamma": 10.0,
+        "base_config": {
+          "alpha": 2.0,
+          "cold_protect": false
+        },
+        "p@10": 0.1656,
+        "r@10": 0.5786,
+        "cold_p@10": 0.0269,
+        "cold_hits": 7,
+        "cold_users": 26,
+        "neighbor_dist_mean": 0.3223,
+        "neighbor_dist_weighted": 0.3206,
+        "note": "冷用户行 = z(S)+10.0*z(W@R), 非冷用户不变"
+      },
+      {
+        "key": "soc_only_cold",
+        "kind": "soc_only",
+        "base": "socialmf_best_alpha",
+        "gamma": null,
+        "base_config": {
+          "alpha": 2.0,
+          "cold_protect": false
+        },
+        "p@10": 0.1663,
+        "r@10": 0.5808,
+        "cold_p@10": 0.0346,
+        "cold_hits": 9,
+        "cold_users": 26,
+        "neighbor_dist_mean": 0.3223,
+        "neighbor_dist_weighted": 0.3206,
+        "note": "冷用户直接按 (W@R)[i] 排序 (无模型分数项), 非冷用户保持 SocialMF 分数"
+      },
+      {
+        "key": "itemknn_ref",
+        "kind": "reference",
+        "base": null,
+        "gamma": null,
+        "base_config": null,
+        "p@10": 0.1875,
+        "r@10": 0.655,
+        "cold_p@10": 0.0385,
+        "cold_hits": 10,
+        "cold_users": 26,
+        "neighbor_dist_mean": null,
+        "neighbor_dist_weighted": null,
+        "note": "强基线参照: 仅冷用户改用 ItemKNN 分数即可达到的冷启动水平"
+      },
+      {
+        "key": "cold_switch_itemknn",
+        "kind": "hybrid",
+        "base": "socialmf_best_alpha",
+        "gamma": null,
+        "base_config": {
+          "alpha": 2.0,
+          "cold_protect": false
+        },
+        "p@10": 0.1666,
+        "r@10": 0.5819,
+        "cold_p@10": 0.0385,
+        "cold_hits": 10,
+        "cold_users": 26,
+        "neighbor_dist_mean": null,
+        "neighbor_dist_weighted": null,
+        "note": "对照: 非冷用户用 SocialMF, 冷用户整行换成 ItemKNN(说明简单切换基线对冷启动的上限)"
+      }
+    ]
+  },
+  "conclusions": {
+    "sign_bug_effect": {
+      "fixed_no_protect_p@10": 0.1547,
+      "buggy_p@10": 0.1225,
+      "mf_p@10": 0.1506,
+      "fixed_dist": 0.5071,
+      "buggy_dist": 2.1866,
+      "mf_dist": 0.6318
+    },
+    "cold_protect_effect": {
+      "no_protect_cold_p@10": 0.0115,
+      "protect_cold_p@10": 0.0115,
+      "no_protect_dist": 0.5071,
+      "protect_dist": 0.586
+    },
+    "best_alpha_overall": {
+      "alpha": 2.0,
+      "cold_protect": false,
+      "p@10": 0.1647,
+      "r@10": 0.5753,
+      "cold_p@10": 0.0154,
+      "cold_hits": 4
+    },
+    "best_cold_impl_in_c": {
+      "key": "cold_switch_itemknn",
+      "kind": "hybrid",
+      "base": "socialmf_best_alpha",
+      "gamma": null,
+      "base_config": {
+        "alpha": 2.0,
+        "cold_protect": false
+      },
+      "p@10": 0.1666,
+      "r@10": 0.5819,
+      "cold_p@10": 0.0385,
+      "cold_hits": 10,
+      "cold_users": 26,
+      "neighbor_dist_mean": null,
+      "neighbor_dist_weighted": null,
+      "note": "对照: 非冷用户用 SocialMF, 冷用户整行换成 ItemKNN(说明简单切换基线对冷启动的上限)"
+    },
+    "best_cold_overall_incl_ref": {
+      "key": "itemknn_ref",
+      "kind": "reference",
+      "base": null,
+      "gamma": null,
+      "base_config": null,
+      "p@10": 0.1875,
+      "r@10": 0.655,
+      "cold_p@10": 0.0385,
+      "cold_hits": 10,
+      "cold_users": 26,
+      "neighbor_dist_mean": null,
+      "neighbor_dist_weighted": null,
+      "note": "强基线参照: 仅冷用户改用 ItemKNN 分数即可达到的冷启动水平"
+    },
+    "best_cold_blend": {
+      "key": "socialmf_best_alpha_blend_g10.0",
+      "kind": "blend",
+      "base": "socialmf_best_alpha",
+      "gamma": 10.0,
+      "base_config": {
+        "alpha": 2.0,
+        "cold_protect": false
+      },
+      "p@10": 0.1656,
+      "r@10": 0.5786,
+      "cold_p@10": 0.0269,
+      "cold_hits": 7,
+      "cold_users": 26,
+      "neighbor_dist_mean": 0.3223,
+      "neighbor_dist_weighted": 0.3206,
+      "note": "冷用户行 = z(S)+10.0*z(W@R), 非冷用户不变"
+    },
+    "best_overall_impl_in_c": {
+      "key": "cold_switch_itemknn",
+      "kind": "hybrid",
+      "base": "socialmf_best_alpha",
+      "gamma": null,
+      "base_config": {
+        "alpha": 2.0,
+        "cold_protect": false
+      },
+      "p@10": 0.1666,
+      "r@10": 0.5819,
+      "cold_p@10": 0.0385,
+      "cold_hits": 10,
+      "cold_users": 26,
+      "neighbor_dist_mean": null,
+      "neighbor_dist_weighted": null,
+      "note": "对照: 非冷用户用 SocialMF, 冷用户整行换成 ItemKNN(说明简单切换基线对冷启动的上限)"
+    },
+    "soc_only_cold": {
+      "p@10": 0.1663,
+      "r@10": 0.5808,
+      "cold_p@10": 0.0346,
+      "cold_hits": 9,
+      "cold_users": 26
+    },
+    "cold_switch_itemknn": {
+      "p@10": 0.1666,
+      "r@10": 0.5819,
+      "cold_p@10": 0.0385,
+      "cold_hits": 10,
+      "cold_users": 26
+    }
+  }
+}

@@ -1,0 +1,39 @@
+[exp_socialmf] start 2026-12-30 21:33:08 python=3.11.9 numpy=2.4.6
+[data] R shape=(320, 60) nonzero=5026 Rtr nonzero=4110 Rte nonzero=916 cold(users with train<3)=26 hist={0: 1, 1: 10, 2: 15} cold_social_deg range=(1.069, 8.892)
+[fit] SocialMF alpha=0.6 cold_protect=False buggy=False sec=2.65 cold_neighbor_dist(equal/weighted)=0.5071/0.5063
+[fit] SocialMF alpha=0.6 cold_protect=True buggy=False sec=2.59 cold_neighbor_dist(equal/weighted)=0.586/0.5856
+[fit] SocialMF alpha=0.6 cold_protect=False buggy=True sec=2.5 cold_neighbor_dist(equal/weighted)=2.1866/2.2246
+[reconcile] socialmf_fixed_protect vs reports/recommend.json: {'reference_file': 'reports/recommend.json#socialmf', 'reference': {'p@10': 0.1531, 'r@10': 0.5349, 'cold_p@10': 0.0115, 'cold_users': 26}, 'matches_after_fix': True}
+[tableA] popularity                 P@10=0.1112 R@10=0.3886 coldP@10=0.0192(5/260) ndist=None sec=0.0
+[tableA] itemknn                    P@10=0.1875 R@10=0.6550 coldP@10=0.0385(10/260) ndist=None sec=0.0
+[tableA] mf                         P@10=0.1506 R@10=0.5262 coldP@10=0.0115(3/260) ndist=0.6318 sec=2.02
+[tableA] socialmf_fixed             P@10=0.1547 R@10=0.5404 coldP@10=0.0115(3/260) ndist=0.5071 sec=2.65
+[tableA] socialmf_fixed_protect     P@10=0.1531 R@10=0.5349 coldP@10=0.0115(3/260) ndist=0.586 sec=2.59
+[tableA] socialmf_signbug           P@10=0.1225 R@10=0.4279 coldP@10=0.0231(6/260) ndist=2.1866 sec=2.5
+[fit] SocialMF alpha=0.2 cold_protect=False buggy=False sec=2.62 cold_neighbor_dist(equal/weighted)=0.5872/0.587
+[tableB] alpha=0.2  cold_protect=False P@10=0.1516 R@10=0.5295 coldP@10=0.0115(3/260) ndist=0.5872
+[fit] SocialMF alpha=0.2 cold_protect=True buggy=False sec=2.54 cold_neighbor_dist(equal/weighted)=0.617/0.6169
+[tableB] alpha=0.2  cold_protect=True  P@10=0.1503 R@10=0.5251 coldP@10=0.0115(3/260) ndist=0.617
+[tableB] alpha=0.6  cold_protect=False P@10=0.1547 R@10=0.5404 coldP@10=0.0115(3/260) ndist=0.5071
+[tableB] alpha=0.6  cold_protect=True  P@10=0.1531 R@10=0.5349 coldP@10=0.0115(3/260) ndist=0.586
+[fit] SocialMF alpha=1.0 cold_protect=False buggy=False sec=2.66 cold_neighbor_dist(equal/weighted)=0.4414/0.4402
+[tableB] alpha=1.0  cold_protect=False P@10=0.1616 R@10=0.5644 coldP@10=0.0115(3/260) ndist=0.4414
+[fit] SocialMF alpha=1.0 cold_protect=True buggy=False sec=2.41 cold_neighbor_dist(equal/weighted)=0.5581/0.5573
+[tableB] alpha=1.0  cold_protect=True  P@10=0.1553 R@10=0.5426 coldP@10=0.0115(3/260) ndist=0.5581
+[fit] SocialMF alpha=2.0 cold_protect=False buggy=False sec=2.65 cold_neighbor_dist(equal/weighted)=0.3223/0.3206
+[tableB] alpha=2.0  cold_protect=False P@10=0.1647 R@10=0.5753 coldP@10=0.0154(4/260) ndist=0.3223
+[fit] SocialMF alpha=2.0 cold_protect=True buggy=False sec=2.82 cold_neighbor_dist(equal/weighted)=0.499/0.4977
+[tableB] alpha=2.0  cold_protect=True  P@10=0.1641 R@10=0.5731 coldP@10=0.0115(3/260) ndist=0.499
+[tableC] socialmf_default blend gamma=0.3  P@10=0.1538 R@10=0.5371 coldP@10=0.0192(5/260)
+[tableC] socialmf_default blend gamma=1.0  P@10=0.1541 R@10=0.5382 coldP@10=0.0231(6/260)
+[tableC] socialmf_default blend gamma=3.0  P@10=0.1541 R@10=0.5382 coldP@10=0.0231(6/260)
+[tableC] socialmf_default blend gamma=10.0 P@10=0.1544 R@10=0.5393 coldP@10=0.0269(7/260)
+[tableC] socialmf_best_alpha blend gamma=0.3  P@10=0.1650 R@10=0.5764 coldP@10=0.0192(5/260)
+[tableC] socialmf_best_alpha blend gamma=1.0  P@10=0.1650 R@10=0.5764 coldP@10=0.0192(5/260)
+[tableC] socialmf_best_alpha blend gamma=3.0  P@10=0.1653 R@10=0.5775 coldP@10=0.0231(6/260)
+[tableC] socialmf_best_alpha blend gamma=10.0 P@10=0.1656 R@10=0.5786 coldP@10=0.0269(7/260)
+[tableC] soc_only_cold P@10=0.1663 R@10=0.5808 coldP@10=0.0346(9/260)
+[tableC] cold_switch_itemknn P@10=0.1666 R@10=0.5819 coldP@10=0.0385(10/260)
+[best] alpha_overall=2.0/False P@10=0.1647; best_cold_impl_in_C=cold_switch_itemknn coldP@10=0.0385; best_blend=socialmf_best_alpha_blend_g10.0 coldP@10=0.0269
+[output] reports/socialmf_compare.json/.md figures/fig_socialmf_cold.png
+[done] elapsed=27.74s
