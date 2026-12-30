@@ -1,0 +1,13 @@
+[profile_data] start 2026-12-30 18:33:43  python=3.11.9 numpy=2.4.6
+[inputs] users(320 rows, md5=bd4b97a4ea…), items(60 rows, md5=aceceae1cd…), interactions(5290 rows, md5=8f891ab4b5…), social(971 rows, md5=5289e7e724…), texts(900 rows, md5=24b908a30b…), context(5290 rows, md5=77065b966e…)
+[tables] users:320x6 miss=0 dup=0  items:60x5 miss=0 dup=0  interactions:5290x8 miss=0 dup=0  social:971x3 miss=0 dup=0  texts:900x4 miss=0 dup=0  context:5290x5 miss=0 dup=0
+[interactions] total=5290 noise=264 (4.99%) actions={'click': 3987, 'collect': 1303} devices={'android': 1445, 'ios': 1799, 'web': 2046} peak_hour=14
+[per_user] min=0.0 p25=6.0 median=11.0 p75=23.0 p90=35.1 max=60.0 mean=16.53
+[cold] users_lt3 incl_noise=10 excl_noise=11  sat60=10
+[per_item] min=61.0 median=95.0 max=121.0 top5_share=0.1064 top10_share=0.2057 zero=0
+[social] edges=971 avg_degree=6.0687 weight(min/mean/max)=0.3/0.6459/0.999 isolated=0 within_group=0.7642
+[texts] n=900 labels={'abuse': 170, 'ad': 190, 'normal': 400, 'privacy': 140} sources={'groupA': 824, 'groupB': 76} groupB=76 (8.44%) true_noise=76 (8.44%) unknown_tpl=0
+[texts.per_label] abuse:17/170  ad:17/190  normal:31/400  privacy:11/140
+[context] rows=5290 is_evening=0.252 aligned=True hours={'00': 227, '01': 236, '02': 210, '03': 220, '04': 210, '05': 214, '06': 219, '07': 222, '08': 187, '09': 223, '10': 225, '11': 214, '12': 231, '13': 223, '14': 249, '15': 225, '16': 205, '17': 217, '18': 222, '19': 215, '20': 221, '21': 214, '22': 221, '23': 240}
+[output] reports/data_profile.json reports/data_profile.md  elapsed=0.107s
+[done]
