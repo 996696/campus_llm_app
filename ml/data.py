@@ -22,12 +22,18 @@ def load_all(data_dir="data"):
     }
 
 
-def build_matrix(inter, n_users, n_items):
-    """返回 0/1 隐式反馈矩阵 R (n_users x n_items)。"""
+def build_matrix(inter, n_users, n_items, drop_noise=False):
+    """返回 0/1 隐式反馈矩阵 R (n_users x n_items)。
+
+    D1 交互日志含约 5% 的误点噪声(is_noise=1), 默认保留以兼容旧口径;
+    推荐/分群等把交互当作正反馈的实验应传 drop_noise=True 过滤噪声点击。
+    """
     R = np.zeros((n_users, n_items), dtype=np.float32)
     uid = {f"u{i + 1:04d}": i for i in range(n_users)}
     iid = {f"i{j + 1:04d}": j for j in range(n_items)}
     for r in inter:
+        if drop_noise and str(r.get("is_noise", "0")).strip() == "1":
+            continue
         R[uid[r["user_id"]], iid[r["item_id"]]] = 1.0
     return R
 

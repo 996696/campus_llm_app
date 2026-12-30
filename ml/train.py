@@ -85,7 +85,7 @@ def _grid(spec):
 
 
 def run_cluster(d):
-    R = D.build_matrix(d["inter"], len(d["users"]), len(d["items"]))
+    R = D.build_matrix(d["inter"], len(d["users"]), len(d["items"]), drop_noise=True)
     X = R / (np.linalg.norm(R, axis=1, keepdims=True) + 1e-9)
     res = cluster.choose_k(X, ks=(2, 3, 4, 5, 6, 8))
     best = max(res, key=lambda r: r[1])
@@ -115,7 +115,7 @@ def _leave_out(R, ratio=0.2, seed=42):
 
 def run_recommend(d, epochs=40):
     users, items = d["users"], d["items"]
-    R = D.build_matrix(d["inter"], len(users), len(items))
+    R = D.build_matrix(d["inter"], len(users), len(items), drop_noise=True)
     Rtr, Rte = _leave_out(R)
     W = np.zeros((len(users), len(users)), dtype=np.float32)
     for a, b, w in D.social_edges(d["social"], len(users)):
