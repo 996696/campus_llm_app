@@ -1,0 +1,45 @@
+C:\Users\her'man\Desktop\实验\人工智能\campus_llm_app综合实验代码包\campus_llm_app\.venv\Lib\site-packages\fastapi\testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+  from starlette.testclient import TestClient as TestClient  # noqa
+==============================================================================
+S7 性能对照: 旧接口(108935a) vs 新接口
+旧版目录: C:\Users\her'man\WorkBuddy\2026-12-23-13-53-46\_bench_old (HEAD 108935a) | 新版目录: C:\Users\her'man\Desktop\实验\人工智能\campus_llm_app综合实验代码包\campus_llm_app (HEAD 066c444)
+==============================================================================
+模块隔离自检通过: old ml=ml\llm_client.py | new ml=ml\llm_client.py
+import 耗时(已预先导入 fastapi/numpy): old 50.4 ms, new 28.8 ms
+R 非零数: old 5290 (未过滤噪声) | new 5026 (drop_noise=True)
+startup(含 TestClient 初始化): old 21.3 ms | new 6.8 ms
+/api/stats: old warm_sec=0.0 model=Qwen2.5-7B-Instruct | new warm_sec=0.005 model=mock-rules-v1
+抽样: seed=42 不放回抽 200/320 用户, k=10, 预热 10 次后清空缓存; 每场景 5 轮 × 200 次 = 1000 样本
+
+【单请求场景】 GET /api/recommend?k=10, 每场景 1000 样本
+场景                                                P50      P95      P99       均值       最小       最大     返回条数
+旧接口 · 未缓存 (108935a)                             2.007    2.558    3.508    2.060    1.538    5.218     8.14
+旧接口 · 缓存命中 (同一批用户重复请求)                          1.480    1.927    2.184    1.515    1.143    2.572     8.14
+旧接口 · 路由函数直调 · 未缓存 (不含 HTTP 框架)                 0.365    0.485    0.629    0.378    0.276    0.863     8.14
+新接口 · 未缓存 (响应缓存 + explain 缓存均为空)                1.555    2.034    3.144    1.613    1.251    5.122     9.79
+新接口 · 响应缓存命中 (同一批用户重复请求)                        1.545    2.075    2.398    1.594    1.194    2.933     9.79
+新接口 · 响应缓存未命中但 explain 缓存命中                     1.595    2.212    3.105    1.663    1.248    4.303     9.79
+新接口 · 路由函数直调 · 未缓存 (不含 HTTP 框架)                 0.066    0.081    0.140    0.067    0.013    0.244     9.79
+
+【批处理场景】 /api/recommend/batch 每次 50 用户, 4 批 × 5 轮 = 20 个批次样本
+场景                                                          每批P50    每批P95      每用户均值    每用户P95
+新接口 · POST /api/recommend/batch · 50 用户/批 · 未缓存            14.103   15.089      0.283     0.302
+新接口 · POST /api/recommend/batch · 50 用户/批 · 缓存命中           12.442   13.356      0.247     0.267
+
+【前后对比】
+路由函数直调(无框架) P50: 0.3650 -> 0.0657 ms (x5.556); P95: 0.4846 -> 0.0811 ms (x5.975, -83.3%); P99: 0.6288 -> 0.1401 ms (x4.488)
+未缓存   P50: 2.007 -> 1.555 ms (x1.291)
+未缓存   P95: 2.558 -> 2.034 ms (x1.257, -20.5%)
+未缓存   P99: 3.508 -> 3.144 ms (x1.116)
+缓存命中 P95: 1.927 -> 2.075 ms (x0.929)
+批次(冷) 200 用户累计: 单请求 322.53 ms -> batch 56.56 ms (x5.703); 摊薄单用户 1.613 -> 0.283 ms
+
+【耗时分解】直接调用内部函数(不经 HTTP), mock 后端
+新接口: 校验+查找 0.55 us | _reason 0.88 us/条 (x10=0.0088 ms) | _rec_for 热(explain缓存) 0.0158 ms | _rec_for 冷 0.0316 ms | explain 单条 1.16 us (x10 推算 0.0158 ms) | JSONResponse 33.67 us
+新接口: 分项和(校验+冷 _rec_for + 序列化) 0.0659 ms, 实测冷均值 1.6127 ms, 框架残差 1.5468 ms (缓存命中路径残差 1.5596 ms)
+旧接口: user集合 9.63 us | score(R) 0.2742 ms | argsort+过滤 9.37 us | items字典 1.96 us | explain 单条 1.06 us x 平均 8.14 条 = 0.0086 ms
+旧接口: 分项和 0.3375 ms, 实测冷均值 2.0601 ms, 框架残差 1.7226 ms (缓存命中路径残差 1.4715 ms)
+已保存 reports\bench_api.json
+已保存 figures\fig_latency.png
+已保存 reports\bench_api.md
+完成, 总耗时 11.79 s
