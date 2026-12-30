@@ -112,6 +112,32 @@ class SocialMF:
         return self.P_ @ self.Q_.T
 
 
+def blend_cold_start(S, Rtr, W, min_inter=3, gamma=1.0):
+    """冷启动混合打分(选做B): 用好友交互信号重排冷用户.
+
+    对训练交互数 < min_inter 的冷用户 i:
+        soc[i] = (W @ Rtr)[i]                     # 好友交互加权信号
+        S_new[i] = z(S[i]) + gamma * z(soc[i])    # 各自在物品维 z-score 后融合
+    非冷用户的行原样保留。返回新矩阵, 不修改入参 S。
+    """
+    out = np.array(S, dtype=np.float64, copy=True)
+    n_inter = (np.asarray(Rtr) > 0).sum(axis=1)
+    cold = np.where(n_inter < min_inter)[0]
+    if len(cold) == 0:
+        return out
+    soc = np.asarray(W) @ np.asarray(Rtr)
+    for i in cold:
+        a = out[i]
+        b = np.asarray(soc[i], dtype=np.float64)
+        sa, sb = a.std(), b.std()
+        if sa > 1e-12:
+            a = (a - a.mean()) / sa
+        if sb > 1e-12:
+            b = (b - b.mean()) / sb
+        out[i] = a + gamma * b
+    return out
+
+
 def precision_at_k(R_train, R_test, S, k=10):
     """P@K: 在留出集上统计, 候选池排除训练集已交互物品。"""
     n = R_train.shape[0]
