@@ -31,6 +31,46 @@ for a, b, w in D.social_edges(DATA["social"], N_U):
 app = FastAPI(title="Campus Rec & Moderation")
 app.mount("/static", StaticFiles(directory=os.path.join(BASE, "app", "static")), name="static")
 ENGINE = {"rec": None, "llm": llm_client.LLMClient(), "cache": {}, "audit": []}
+USERS = DATA["users"]
+ITEMS = DATA["items"]
+USER_IDS = {u["user_id"] for u in USERS}
+
+
+def _profiles():
+    """B12: 预计算每个用户的历史交互数与分类分布, 供「可核验理由」使用。"""
+    prof = []
+    for i in range(N_U):
+        hist = np.where(R[i] > 0)[0]
+        cats = {}
+        for j in hist:
+            c = ITEMS[j]["category"]
+            cats[c] = cats.get(c, 0) + 1
+        prof.append({"n": int(len(hist)), "cats": cats,
+                     "recent": {c: [ITEMS[j]["item_id"] for j in hist
+                                    if ITEMS[j]["category"] == c][:3] for c in cats}})
+    return prof
+
+
+PROFILES = _profiles()
+
+
+def _reason(i, j):
+    """用用户真实历史行为生成可核验的推荐理由, 返回 (文本, 数字证据)。"""
+    it = ITEMS[j]
+    p = PROFILES[i]
+    c = it["category"]
+    n, cnt = p["n"], p["cats"].get(c, 0)
+    share = cnt / n if n else 0.0
+    based = p["recent"].get(c, [])
+    if cnt > 0:
+        text = (f"你已交互 {n} 条内容，其中 {cnt} 条属于「{c}」（占 {share:.0%}），"
+                f"如 {'、'.join(based)}；本条同属该方向，且你尚未读过。")
+    else:
+        text = (f"你已交互 {n} 条内容，暂未读过「{c}」类内容；"
+                f"本条是该方向的新内容，属于探索性推荐。")
+    ev = {"category": c, "user_interactions": n, "category_interactions": cnt,
+          "category_share": round(share, 3), "based_on": based}
+    return text, ev
 
 
 @app.on_event("startup")
@@ -68,7 +108,7 @@ def publish(body: dict):
 @app.get("/api/recommend")
 def recommend(user_id: str, k: int = 10):
     """给指定用户返回 Top-K 推荐, 并附可核验的理由。"""
-    if user_id not in {u["user_id"] for u in DATA["users"]}:
+    if user_id not in USER_IDS:
         raise HTTPException(404, "user not found")
     ck = f"{user_id}:{k}"
     if ck in ENGINE["cache"]:
@@ -77,14 +117,14 @@ def recommend(user_id: str, k: int = 10):
     S = ENGINE["rec"].score(R)
     # 过滤掉该用户已经交互过的内容, 只保留未读候选
     cand = [j for j in np.argsort(S[i])[::-1] if R[i, j] == 0][:k]
-    items = {it["item_id"]: it for it in DATA["items"]}
     out = []
     for j in cand:
-        it = items[f"i{j + 1:04d}"]
-        reason = f"与你关注方向相近的《{it['category']}》内容"
+        it = ITEMS[j]
+        reason, rev = _reason(i, j)
         out.append({"item_id": it["item_id"], "title": it["title"],
                     "category": it["category"], "score": round(float(S[i, j]), 4),
-                    "reason": ENGINE["llm"].explain(user_id, it["title"], reason)})
+                    "reason": reason, "reason_evidence": rev,
+                    "llm_explain": ENGINE["llm"].explain(user_id, it["title"], reason)})
     ENGINE["cache"][ck] = out
     return JSONResponse(out)
 
