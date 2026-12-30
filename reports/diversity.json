@@ -1,0 +1,258 @@
+{
+  "meta": {
+    "script": "experiments/exp_diversity.py",
+    "timestamp": "2026-12-31 02:03:24",
+    "python": "3.11.9",
+    "numpy": "2.4.6",
+    "seed": 42,
+    "k": 10,
+    "split": "per-user 8:2 leave-out (_leave_out seed=42)",
+    "drop_noise": true,
+    "R_shape": [
+      320,
+      60
+    ],
+    "R_nonzero": 5026,
+    "Rtr_nonzero": 4110,
+    "Rte_nonzero": 916,
+    "model_config": {
+      "mf": {
+        "k": 16,
+        "epochs": 40,
+        "lr": 0.01,
+        "lam": 0.05,
+        "seed": 42
+      },
+      "socialmf": {
+        "k": 16,
+        "epochs": 40,
+        "lr": 0.01,
+        "lam": 0.05,
+        "alpha": 0.6,
+        "beta": 5.0,
+        "cold_protect": true,
+        "seed": 42
+      },
+      "itemknn": {
+        "topk": 30
+      }
+    },
+    "definitions": {
+      "P@10": "Top-10 命中留出集 Rte 的比例 (RC.precision_at_k)",
+      "cat_coverage": "Top-10 内不同 category 个数, 每用户平均 (满分 5)",
+      "ILD": "1 - Top-10 物品两两余弦相似度均值; 物品向量为 Rtr 的列(320 维 0/1)",
+      "novelty": "Top-10 物品平均 -log2(p_j), p_j = 物品 j 的 Rtr 交互数 / Rtr 总交互数",
+      "social_overlap": "Top-10 出现在社交邻居 Rtr 已交互物品集合中的比例 (每用户平均)"
+    },
+    "sec_total": 2.1
+  },
+  "models": {
+    "popularity": {
+      "p@10": 0.1112,
+      "r@10": 0.3886,
+      "cold_p@10": 0.0192,
+      "cat_coverage_mean": 3.0,
+      "cat_coverage_std": 0.3446,
+      "cat_coverage_min": 2,
+      "cat_coverage_max": 5,
+      "n_distinct_categories_total": 5,
+      "ild_mean": 0.6009,
+      "ild_std": 0.0261,
+      "novelty_mean_bits": 5.6084,
+      "novelty_std_bits": 0.0537,
+      "social_overlap_mean": 0.7178,
+      "social_overlap_std": 0.2404,
+      "social_overlap_users": 320,
+      "category_share_in_top10": {
+        "二手交易": 0.2544,
+        "失物招领": 0.2703,
+        "社团活动": 0.0031,
+        "讲座信息": 0.4678,
+        "课程资料": 0.0044
+      },
+      "n_lists": 320,
+      "label": "Popularity(热门基线)",
+      "sec": 0.0
+    },
+    "itemknn": {
+      "p@10": 0.1875,
+      "r@10": 0.655,
+      "cold_p@10": 0.0385,
+      "cat_coverage_mean": 2.6719,
+      "cat_coverage_std": 0.9659,
+      "cat_coverage_min": 1,
+      "cat_coverage_max": 5,
+      "n_distinct_categories_total": 5,
+      "ild_mean": 0.5244,
+      "ild_std": 0.0535,
+      "novelty_mean_bits": 5.8439,
+      "novelty_std_bits": 0.1386,
+      "social_overlap_mean": 0.8491,
+      "social_overlap_std": 0.1962,
+      "social_overlap_users": 320,
+      "category_share_in_top10": {
+        "二手交易": 0.2209,
+        "失物招领": 0.2397,
+        "社团活动": 0.1378,
+        "讲座信息": 0.295,
+        "课程资料": 0.1066
+      },
+      "n_lists": 320,
+      "label": "ItemKNN(topk=30)",
+      "sec": 0.0
+    },
+    "mf": {
+      "p@10": 0.1506,
+      "r@10": 0.5262,
+      "cold_p@10": 0.0115,
+      "cat_coverage_mean": 3.5656,
+      "cat_coverage_std": 0.8743,
+      "cat_coverage_min": 2,
+      "cat_coverage_max": 5,
+      "n_distinct_categories_total": 5,
+      "ild_mean": 0.5979,
+      "ild_std": 0.0548,
+      "novelty_mean_bits": 5.9271,
+      "novelty_std_bits": 0.1339,
+      "social_overlap_mean": 0.7491,
+      "social_overlap_std": 0.2295,
+      "social_overlap_users": 320,
+      "category_share_in_top10": {
+        "二手交易": 0.2087,
+        "失物招领": 0.2238,
+        "社团活动": 0.175,
+        "讲座信息": 0.175,
+        "课程资料": 0.2175
+      },
+      "n_lists": 320,
+      "label": "MF(k=16, epochs=40)",
+      "sec": 0.88
+    },
+    "socialmf": {
+      "p@10": 0.1531,
+      "r@10": 0.5349,
+      "cold_p@10": 0.0115,
+      "cat_coverage_mean": 3.55,
+      "cat_coverage_std": 0.8965,
+      "cat_coverage_min": 2,
+      "cat_coverage_max": 5,
+      "n_distinct_categories_total": 5,
+      "ild_mean": 0.5966,
+      "ild_std": 0.0563,
+      "novelty_mean_bits": 5.9239,
+      "novelty_std_bits": 0.134,
+      "social_overlap_mean": 0.7656,
+      "social_overlap_std": 0.2214,
+      "social_overlap_users": 320,
+      "category_share_in_top10": {
+        "二手交易": 0.2094,
+        "失物招领": 0.2272,
+        "社团活动": 0.1719,
+        "讲座信息": 0.1762,
+        "课程资料": 0.2153
+      },
+      "n_lists": 320,
+      "label": "SocialMF(alpha=0.6, beta=5, 冷保护)",
+      "sec": 1.11
+    }
+  },
+  "ranking": {
+    "by_p@10": [
+      "itemknn",
+      "socialmf",
+      "mf",
+      "popularity"
+    ],
+    "by_novelty": [
+      "mf",
+      "socialmf",
+      "itemknn",
+      "popularity"
+    ],
+    "by_ild": [
+      "popularity",
+      "mf",
+      "socialmf",
+      "itemknn"
+    ],
+    "by_cat_coverage": [
+      "mf",
+      "socialmf",
+      "popularity",
+      "itemknn"
+    ],
+    "by_social_overlap_asc": [
+      "popularity",
+      "mf",
+      "socialmf",
+      "itemknn"
+    ]
+  },
+  "reconcile": {
+    "reference_file": "reports/recommend.json",
+    "all_match": true,
+    "models": {
+      "popularity": {
+        "reference": {
+          "p@10": 0.1112,
+          "r@10": 0.3886,
+          "cold_p@10": 0.0192
+        },
+        "current": {
+          "p@10": 0.1112,
+          "r@10": 0.3886,
+          "cold_p@10": 0.0192
+        },
+        "match": true
+      },
+      "itemknn": {
+        "reference": {
+          "p@10": 0.1875,
+          "r@10": 0.655,
+          "cold_p@10": 0.0385
+        },
+        "current": {
+          "p@10": 0.1875,
+          "r@10": 0.655,
+          "cold_p@10": 0.0385
+        },
+        "match": true
+      },
+      "mf": {
+        "reference": {
+          "p@10": 0.1506,
+          "r@10": 0.5262,
+          "cold_p@10": 0.0115
+        },
+        "current": {
+          "p@10": 0.1506,
+          "r@10": 0.5262,
+          "cold_p@10": 0.0115
+        },
+        "match": true
+      },
+      "socialmf": {
+        "reference": {
+          "p@10": 0.1531,
+          "r@10": 0.5349,
+          "cold_p@10": 0.0115
+        },
+        "current": {
+          "p@10": 0.1531,
+          "r@10": 0.5349,
+          "cold_p@10": 0.0115
+        },
+        "match": true
+      }
+    }
+  },
+  "conclusions": [
+    "精度：ItemKNN(topk=30) 最高（P@10=0.1875）；SocialMF 0.1531、MF 0.1506、ItemKNN 0.1875、Popularity 0.1112。",
+    "新颖度（越高越不偏向热门，均匀基准 log2(60)=5.907 bits）：MF(k=16, epochs=40) 最高（5.927 bits），SocialMF 5.924、ItemKNN 5.844、Popularity 5.608 最低（最偏热门）。",
+    "列表内多样性 ILD：Popularity(热门基线) 最高（0.6009），ItemKNN(topk=30) 最低（0.5244）；MF 0.5979、SocialMF 0.5966。",
+    "类目覆盖数（Top-10 不同类目个数，满分 5）：MF(k=16, epochs=40) 最高（3.57）；SocialMF 3.55、MF 3.57、ItemKNN 2.67（最低，推荐最集中）、Popularity 3.00。",
+    "社交圈重合度 social_overlap（Top-10 落在好友已交互物品中的比例）：ItemKNN 0.8491 最高，SocialMF 0.7656，MF 0.7491，Popularity 0.7178 最低。",
+    "对 ItemKNN：精度最高（0.1875）但代价明显——ILD 最低（0.5244）、类目覆盖最低（2.67）、社交圈重合度最高（0.8491），即线上默认的 ItemKNN 推荐「准而窄」，高度集中在同类目与好友圈已读内容。",
+    "对 SocialMF：相对无社交正则的 MF，P@10 0.1506→0.1531（+0.0025），social_overlap 0.7491→0.7656（+0.0165），ILD 0.5979→0.5966（-0.0013），新颖度 5.927→5.924 bits，类目覆盖 3.57→3.55：社交正则只是小幅提高了好友圈重合度，并未显著牺牲多样性，也谈不上把推荐强烈收紧到社交圈内；真正「社交圈内同质」最明显的是 ItemKNN（0.8491）。"
+  ]
+}

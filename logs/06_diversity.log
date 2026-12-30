@@ -1,0 +1,16 @@
+[exp_diversity] start 2026-12-31 02:03:22 python=3.11.9 numpy=2.4.6
+[data] R=(320, 60) nonzero=5026 Rtr=4110 Rte=916 users_with_social_neighbors=320
+[model] popularity P@10=0.1112 R@10=0.3886 catCov=3.00±0.34 ILD=0.6009±0.0261 Novelty=5.608±0.054 bits SocialOverlap=0.7178±0.2404 sec=0.0
+[model] itemknn    P@10=0.1875 R@10=0.6550 catCov=2.67±0.97 ILD=0.5244±0.0535 Novelty=5.844±0.139 bits SocialOverlap=0.8491±0.1962 sec=0.0
+[model] mf         P@10=0.1506 R@10=0.5262 catCov=3.57±0.87 ILD=0.5979±0.0548 Novelty=5.927±0.134 bits SocialOverlap=0.7491±0.2295 sec=0.88
+[model] socialmf   P@10=0.1531 R@10=0.5349 catCov=3.55±0.90 ILD=0.5966±0.0563 Novelty=5.924±0.134 bits SocialOverlap=0.7656±0.2214 sec=1.11
+[reconcile] vs reports/recommend.json all_match=True
+[conclusion] 精度：ItemKNN(topk=30) 最高（P@10=0.1875）；SocialMF 0.1531、MF 0.1506、ItemKNN 0.1875、Popularity 0.1112。
+[conclusion] 新颖度（越高越不偏向热门，均匀基准 log2(60)=5.907 bits）：MF(k=16, epochs=40) 最高（5.927 bits），SocialMF 5.924、ItemKNN 5.844、Popularity 5.608 最低（最偏热门）。
+[conclusion] 列表内多样性 ILD：Popularity(热门基线) 最高（0.6009），ItemKNN(topk=30) 最低（0.5244）；MF 0.5979、SocialMF 0.5966。
+[conclusion] 类目覆盖数（Top-10 不同类目个数，满分 5）：MF(k=16, epochs=40) 最高（3.57）；SocialMF 3.55、MF 3.57、ItemKNN 2.67（最低，推荐最集中）、Popularity 3.00。
+[conclusion] 社交圈重合度 social_overlap（Top-10 落在好友已交互物品中的比例）：ItemKNN 0.8491 最高，SocialMF 0.7656，MF 0.7491，Popularity 0.7178 最低。
+[conclusion] 对 ItemKNN：精度最高（0.1875）但代价明显——ILD 最低（0.5244）、类目覆盖最低（2.67）、社交圈重合度最高（0.8491），即线上默认的 ItemKNN 推荐「准而窄」，高度集中在同类目与好友圈已读内容。
+[conclusion] 对 SocialMF：相对无社交正则的 MF，P@10 0.1506→0.1531（+0.0025），social_overlap 0.7491→0.7656（+0.0165），ILD 0.5979→0.5966（-0.0013），新颖度 5.927→5.924 bits，类目覆盖 3.57→3.55：社交正则只是小幅提高了好友圈重合度，并未显著牺牲多样性，也谈不上把推荐强烈收紧到社交圈内；真正「社交圈内同质」最明显的是 ItemKNN（0.8491）。
+[figure] figures/fig_diversity.png saved
+[done] sec_total=2.1
