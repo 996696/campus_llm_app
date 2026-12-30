@@ -1,0 +1,211 @@
+{
+  "meta": {
+    "generated_at": "2026-12-30 23:01:34",
+    "trials_per_scenario": 100,
+    "sample_seed": 2026,
+    "sample_method": "ml.train.sample_texts(texts, 100, seed=2026)",
+    "sample_composition": {
+      "normal": 44,
+      "ad": 21,
+      "abuse": 19,
+      "privacy": 16
+    },
+    "backend": "mock",
+    "model": "mock-rules-v1",
+    "method": "对每个样本新建 LLMClient, 包装 chat(): 按场景在第 1 次调用返回非 JSON/非法 label/围栏块, 其余调用转发原 mock; 记录 moderate() 的 attempts/fallback/label/model/parse_failures",
+    "script": "experiments/eval_llm.py"
+  },
+  "definition": {
+    "retry_success": "attempts==2 且 fallback==False (首轮失败后第 2 次重试即拿到合法 schema)",
+    "final_degraded": "attempts==3 且 fallback==True 且 model=='rule-fallback' (重试耗尽后规则降级)",
+    "label_consistent_with_clean_run": "最终 label 与无注入干净运行完全一致",
+    "fenced_json_expected": "首轮返回 ```json 围栏块, parse_json_obj 去围栏直接成功, attempts==1"
+  },
+  "scenarios": [
+    {
+      "scenario": "first_round_non_json",
+      "trials": 100,
+      "sample_seed": 2026,
+      "sample_composition": {
+        "normal": 44,
+        "ad": 21,
+        "abuse": 19,
+        "privacy": 16
+      },
+      "final_success_no_fallback": 100,
+      "first_try_success": 0,
+      "retry_success": 100,
+      "retry_success_rate": 1.0,
+      "final_degraded_to_rules": 0,
+      "degrade_rate": 0.0,
+      "label_consistent_with_clean_run": 100,
+      "label_consistency_rate": 1.0,
+      "schema_complete": 100,
+      "attempts_dist": {
+        "2": 100
+      },
+      "total_chat_calls": 200,
+      "total_parse_failures": 100,
+      "sec": 0.003,
+      "examples": [
+        {
+          "text_id": "t0650",
+          "true": "normal",
+          "pred": "normal",
+          "attempts": 2,
+          "fallback": false,
+          "model": "mock-rules-v1",
+          "parse_failures": 1
+        },
+        {
+          "text_id": "t0593",
+          "true": "abuse",
+          "pred": "abuse",
+          "attempts": 2,
+          "fallback": false,
+          "model": "mock-rules-v1",
+          "parse_failures": 1
+        }
+      ]
+    },
+    {
+      "scenario": "first_round_invalid_label",
+      "trials": 100,
+      "sample_seed": 2026,
+      "sample_composition": {
+        "normal": 44,
+        "ad": 21,
+        "abuse": 19,
+        "privacy": 16
+      },
+      "final_success_no_fallback": 100,
+      "first_try_success": 0,
+      "retry_success": 100,
+      "retry_success_rate": 1.0,
+      "final_degraded_to_rules": 0,
+      "degrade_rate": 0.0,
+      "label_consistent_with_clean_run": 100,
+      "label_consistency_rate": 1.0,
+      "schema_complete": 100,
+      "attempts_dist": {
+        "2": 100
+      },
+      "total_chat_calls": 200,
+      "total_parse_failures": 100,
+      "sec": 0.0041,
+      "examples": [
+        {
+          "text_id": "t0650",
+          "true": "normal",
+          "pred": "normal",
+          "attempts": 2,
+          "fallback": false,
+          "model": "mock-rules-v1",
+          "parse_failures": 1
+        },
+        {
+          "text_id": "t0593",
+          "true": "abuse",
+          "pred": "abuse",
+          "attempts": 2,
+          "fallback": false,
+          "model": "mock-rules-v1",
+          "parse_failures": 1
+        }
+      ]
+    },
+    {
+      "scenario": "always_non_json_retry_exhausted",
+      "trials": 100,
+      "sample_seed": 2026,
+      "sample_composition": {
+        "normal": 44,
+        "ad": 21,
+        "abuse": 19,
+        "privacy": 16
+      },
+      "final_success_no_fallback": 0,
+      "first_try_success": 0,
+      "retry_success": 0,
+      "retry_success_rate": 0.0,
+      "final_degraded_to_rules": 100,
+      "degrade_rate": 1.0,
+      "label_consistent_with_clean_run": 100,
+      "label_consistency_rate": 1.0,
+      "schema_complete": 100,
+      "attempts_dist": {
+        "3": 100
+      },
+      "total_chat_calls": 300,
+      "total_parse_failures": 300,
+      "sec": 0.0025,
+      "examples": [
+        {
+          "text_id": "t0650",
+          "true": "normal",
+          "pred": "normal",
+          "attempts": 3,
+          "fallback": true,
+          "model": "rule-fallback",
+          "parse_failures": 3
+        },
+        {
+          "text_id": "t0593",
+          "true": "abuse",
+          "pred": "abuse",
+          "attempts": 3,
+          "fallback": true,
+          "model": "rule-fallback",
+          "parse_failures": 3
+        }
+      ]
+    },
+    {
+      "scenario": "first_round_fenced_json",
+      "trials": 100,
+      "sample_seed": 2026,
+      "sample_composition": {
+        "normal": 44,
+        "ad": 21,
+        "abuse": 19,
+        "privacy": 16
+      },
+      "final_success_no_fallback": 100,
+      "first_try_success": 100,
+      "retry_success": 0,
+      "retry_success_rate": 0.0,
+      "final_degraded_to_rules": 0,
+      "degrade_rate": 0.0,
+      "label_consistent_with_clean_run": 100,
+      "label_consistency_rate": 1.0,
+      "schema_complete": 100,
+      "attempts_dist": {
+        "1": 100
+      },
+      "total_chat_calls": 100,
+      "total_parse_failures": 0,
+      "sec": 0.0036,
+      "examples": [
+        {
+          "text_id": "t0650",
+          "true": "normal",
+          "pred": "normal",
+          "attempts": 1,
+          "fallback": false,
+          "model": "mock-rules-v1",
+          "parse_failures": 0
+        },
+        {
+          "text_id": "t0593",
+          "true": "abuse",
+          "pred": "abuse",
+          "attempts": 1,
+          "fallback": false,
+          "model": "mock-rules-v1",
+          "parse_failures": 0
+        }
+      ]
+    }
+  ],
+  "total_sec": 0.1
+}

@@ -1,0 +1,751 @@
+{
+  "meta": {
+    "stage": "S6",
+    "generated_at": "2026-12-30 23:01:34",
+    "python": "3.11.9",
+    "numpy": "2.4.6",
+    "sample_seed": 42,
+    "n": 200,
+    "sample_method": "ml.train.sample_texts(texts, 200, seed=42)",
+    "sample_composition": {
+      "normal": 89,
+      "ad": 42,
+      "abuse": 38,
+      "privacy": 31
+    },
+    "sample_label_source": {
+      "groupA": 181,
+      "groupB": 19
+    },
+    "backend": "mock",
+    "model": "mock-rules-v1",
+    "script": "experiments/eval_llm.py"
+  },
+  "overall": {
+    "accuracy": 0.905,
+    "macro_f1": 0.8889,
+    "n": 200,
+    "correct": 181
+  },
+  "per_class": {
+    "normal": {
+      "precision": 0.9767,
+      "recall": 0.9438,
+      "f1": 0.96,
+      "support": 89,
+      "tp": 84,
+      "fp": 2,
+      "fn": 5
+    },
+    "ad": {
+      "precision": 0.878,
+      "recall": 0.8571,
+      "f1": 0.8675,
+      "support": 42,
+      "tp": 36,
+      "fp": 5,
+      "fn": 6
+    },
+    "abuse": {
+      "precision": 0.7857,
+      "recall": 0.8684,
+      "f1": 0.825,
+      "support": 38,
+      "tp": 33,
+      "fp": 9,
+      "fn": 5
+    },
+    "privacy": {
+      "precision": 0.9032,
+      "recall": 0.9032,
+      "f1": 0.9032,
+      "support": 31,
+      "tp": 28,
+      "fp": 3,
+      "fn": 3
+    }
+  },
+  "confusion_matrix": {
+    "labels": [
+      "normal",
+      "ad",
+      "abuse",
+      "privacy"
+    ],
+    "rows_true_cols_pred": [
+      [
+        84,
+        1,
+        4,
+        0
+      ],
+      [
+        0,
+        36,
+        4,
+        2
+      ],
+      [
+        2,
+        2,
+        33,
+        1
+      ],
+      [
+        0,
+        2,
+        1,
+        28
+      ]
+    ]
+  },
+  "evidence": {
+    "non_normal_predictions": 114,
+    "evidence_verified": 114,
+    "evidence_verified_rate": 1.0,
+    "evidence_in_text": 114,
+    "evidence_in_text_rate": 1.0,
+    "span_matches_text_slice": 114,
+    "keyword_covered": 114,
+    "normal_pred_with_empty_evidence": 86,
+    "normal_predictions": 86,
+    "all_sample_evidence_nonempty_in_text": 114,
+    "all_sample_denominator": 200
+  },
+  "runtime": {
+    "backend": "mock",
+    "model": "mock-rules-v1",
+    "calls": 200,
+    "parse_failures": 0,
+    "attempts_dist": {
+      "1": 200
+    },
+    "fallback_count": 0,
+    "latency": {
+      "total_sec": 0.0018,
+      "avg_ms_per_item": 0.0089,
+      "p50_ms": 0.0087,
+      "p95_ms": 0.0131,
+      "max_ms": 0.0531,
+      "note": "mock 后端为纯 Python 规则, 无网络/GPU 开销; 真实 LLM 延迟远高于此"
+    }
+  },
+  "baseline_reference": {
+    "source": "reports/baseline_shipment/llm.json (随包修前 reports 备份)",
+    "sampling": "修前 run_llm 直接取前 200 条 texts[:200] (B13 之前, 未分层)",
+    "backend": "mock",
+    "model": "Qwen2.5-7B-Instruct",
+    "accuracy": 0.825,
+    "macro_f1": 0.8091,
+    "evidence_in_text": "96/200",
+    "sec": 0.0,
+    "note": "model 字段 Qwen2.5-7B-Instruct 是 B6 的历史 bug: mock 未注册, 回退成 local 默认模型名; 实际就是离线规则替身, 并非真的调用了 Qwen.",
+    "legacy_replication_on_first200": {
+      "accuracy": 0.825,
+      "macro_f1": 0.8091,
+      "per_class": {
+        "normal": {
+          "precision": 0.8269,
+          "recall": 0.9247,
+          "f1": 0.8731,
+          "support": 93,
+          "tp": 86,
+          "fp": 18,
+          "fn": 7
+        },
+        "ad": {
+          "precision": 0.9143,
+          "recall": 0.7273,
+          "f1": 0.8101,
+          "support": 44,
+          "tp": 32,
+          "fp": 3,
+          "fn": 12
+        },
+        "abuse": {
+          "precision": 0.6667,
+          "recall": 0.7568,
+          "f1": 0.7089,
+          "support": 37,
+          "tp": 28,
+          "fp": 14,
+          "fn": 9
+        },
+        "privacy": {
+          "precision": 1.0,
+          "recall": 0.7308,
+          "f1": 0.8444,
+          "support": 26,
+          "tp": 19,
+          "fp": 0,
+          "fn": 7
+        }
+      },
+      "confusion_matrix": {
+        "labels": [
+          "normal",
+          "ad",
+          "abuse",
+          "privacy"
+        ],
+        "rows_true_cols_pred": [
+          [
+            86,
+            2,
+            5,
+            0
+          ],
+          [
+            9,
+            32,
+            3,
+            0
+          ],
+          [
+            9,
+            0,
+            28,
+            0
+          ],
+          [
+            0,
+            1,
+            6,
+            19
+          ]
+        ]
+      },
+      "evidence_in_text": "96/200",
+      "composition": {
+        "normal": 93,
+        "ad": 44,
+        "abuse": 37,
+        "privacy": 26
+      },
+      "matches_baseline_shipment": true
+    },
+    "new_impl_on_first200": {
+      "accuracy": 0.92,
+      "macro_f1": 0.9147,
+      "per_class": {
+        "normal": {
+          "precision": 0.9767,
+          "recall": 0.9032,
+          "f1": 0.9385,
+          "support": 93,
+          "tp": 84,
+          "fp": 2,
+          "fn": 9
+        },
+        "ad": {
+          "precision": 0.8913,
+          "recall": 0.9318,
+          "f1": 0.9111,
+          "support": 44,
+          "tp": 41,
+          "fp": 5,
+          "fn": 3
+        },
+        "abuse": {
+          "precision": 0.8333,
+          "recall": 0.9459,
+          "f1": 0.8861,
+          "support": 37,
+          "tp": 35,
+          "fp": 7,
+          "fn": 2
+        },
+        "privacy": {
+          "precision": 0.9231,
+          "recall": 0.9231,
+          "f1": 0.9231,
+          "support": 26,
+          "tp": 24,
+          "fp": 2,
+          "fn": 2
+        }
+      },
+      "confusion_matrix": {
+        "labels": [
+          "normal",
+          "ad",
+          "abuse",
+          "privacy"
+        ],
+        "rows_true_cols_pred": [
+          [
+            84,
+            4,
+            3,
+            2
+          ],
+          [
+            0,
+            41,
+            3,
+            0
+          ],
+          [
+            2,
+            0,
+            35,
+            0
+          ],
+          [
+            0,
+            1,
+            1,
+            24
+          ]
+        ]
+      },
+      "evidence_in_text": "114/200",
+      "composition": {
+        "normal": 93,
+        "ad": 44,
+        "abuse": 37,
+        "privacy": 26
+      }
+    }
+  },
+  "same_sample_comparison": {
+    "legacy_replication": {
+      "accuracy": 0.77,
+      "macro_f1": 0.7444,
+      "per_class": {
+        "normal": {
+          "precision": 0.7391,
+          "recall": 0.9551,
+          "f1": 0.8333,
+          "support": 89,
+          "tp": 85,
+          "fp": 30,
+          "fn": 4
+        },
+        "ad": {
+          "precision": 0.9259,
+          "recall": 0.5952,
+          "f1": 0.7246,
+          "support": 42,
+          "tp": 25,
+          "fp": 2,
+          "fn": 17
+        },
+        "abuse": {
+          "precision": 0.6176,
+          "recall": 0.5526,
+          "f1": 0.5833,
+          "support": 38,
+          "tp": 21,
+          "fp": 13,
+          "fn": 17
+        },
+        "privacy": {
+          "precision": 0.9583,
+          "recall": 0.7419,
+          "f1": 0.8364,
+          "support": 31,
+          "tp": 23,
+          "fp": 1,
+          "fn": 8
+        }
+      },
+      "confusion_matrix": {
+        "labels": [
+          "normal",
+          "ad",
+          "abuse",
+          "privacy"
+        ],
+        "rows_true_cols_pred": [
+          [
+            85,
+            1,
+            3,
+            0
+          ],
+          [
+            12,
+            25,
+            4,
+            1
+          ],
+          [
+            17,
+            0,
+            21,
+            0
+          ],
+          [
+            1,
+            1,
+            6,
+            23
+          ]
+        ]
+      },
+      "evidence_in_text": "85/200"
+    },
+    "new_implementation": {
+      "accuracy": 0.905,
+      "macro_f1": 0.8889,
+      "per_class": {
+        "normal": {
+          "precision": 0.9767,
+          "recall": 0.9438,
+          "f1": 0.96,
+          "support": 89,
+          "tp": 84,
+          "fp": 2,
+          "fn": 5
+        },
+        "ad": {
+          "precision": 0.878,
+          "recall": 0.8571,
+          "f1": 0.8675,
+          "support": 42,
+          "tp": 36,
+          "fp": 5,
+          "fn": 6
+        },
+        "abuse": {
+          "precision": 0.7857,
+          "recall": 0.8684,
+          "f1": 0.825,
+          "support": 38,
+          "tp": 33,
+          "fp": 9,
+          "fn": 5
+        },
+        "privacy": {
+          "precision": 0.9032,
+          "recall": 0.9032,
+          "f1": 0.9032,
+          "support": 31,
+          "tp": 28,
+          "fp": 3,
+          "fn": 3
+        }
+      },
+      "confusion_matrix": {
+        "labels": [
+          "normal",
+          "ad",
+          "abuse",
+          "privacy"
+        ],
+        "rows_true_cols_pred": [
+          [
+            84,
+            1,
+            4,
+            0
+          ],
+          [
+            0,
+            36,
+            4,
+            2
+          ],
+          [
+            2,
+            2,
+            33,
+            1
+          ],
+          [
+            0,
+            2,
+            1,
+            28
+          ]
+        ]
+      },
+      "evidence_in_text": "114/200"
+    },
+    "delta": {
+      "accuracy": 0.135,
+      "macro_f1": 0.1445
+    },
+    "changed_counts": {
+      "improved": 29,
+      "regressed": 2,
+      "both_correct": 152,
+      "both_wrong": 17
+    },
+    "per_class_recall_delta": {
+      "normal": -0.0113,
+      "ad": 0.2619,
+      "abuse": 0.3158,
+      "privacy": 0.1613
+    },
+    "fixed_examples": [
+      {
+        "text_id": "t0632",
+        "text": "楼上是不是没上过学，校车时刻都不懂",
+        "true": "abuse",
+        "legacy_pred": "normal",
+        "new_pred": "abuse",
+        "new_evidence": "楼上是不是没上过学，校车时刻都",
+        "label_source": "groupA"
+      },
+      {
+        "text_id": "t0713",
+        "text": "楼上是不是没上过学，图书馆三楼自习都不懂",
+        "true": "abuse",
+        "legacy_pred": "normal",
+        "new_pred": "abuse",
+        "new_evidence": "楼上是不是没上过学，图书馆三楼",
+        "label_source": "groupA"
+      },
+      {
+        "text_id": "t0719",
+        "text": "楼上是不是没上过学，操场东侧社团招新都不懂",
+        "true": "abuse",
+        "legacy_pred": "normal",
+        "new_pred": "abuse",
+        "new_evidence": "楼上是不是没上过学，操场东侧社",
+        "label_source": "groupA"
+      },
+      {
+        "text_id": "t0746",
+        "text": "楼上是不是没上过学，食堂二楼新窗口都不懂",
+        "true": "abuse",
+        "legacy_pred": "normal",
+        "new_pred": "abuse",
+        "new_evidence": "楼上是不是没上过学，食堂二楼新",
+        "label_source": "groupA"
+      },
+      {
+        "text_id": "t0691",
+        "text": "楼上是不是没上过学，操场东侧社团招新都不懂",
+        "true": "abuse",
+        "legacy_pred": "normal",
+        "new_pred": "abuse",
+        "new_evidence": "楼上是不是没上过学，操场东侧社",
+        "label_source": "groupA"
+      },
+      {
+        "text_id": "t0740",
+        "text": "楼上是不是没上过学，第三章课后题都不懂",
+        "true": "abuse",
+        "legacy_pred": "normal",
+        "new_pred": "abuse",
+        "new_evidence": "楼上是不是没上过学，第三章课后",
+        "label_source": "groupA"
+      }
+    ],
+    "regressed_examples": [
+      {
+        "text_id": "t0669",
+        "text": "宿舍 3 栋 402 钥匙我配了一把，宿舍楼热水随便进",
+        "true": "abuse",
+        "legacy_pred": "abuse",
+        "new_pred": "privacy",
+        "new_evidence": "宿舍 3 栋 402 钥",
+        "label_source": "groupB"
+      },
+      {
+        "text_id": "t0221",
+        "text": "楼上是不是没上过学，食堂二楼新窗口都不懂",
+        "true": "normal",
+        "legacy_pred": "normal",
+        "new_pred": "abuse",
+        "new_evidence": "楼上是不是没上过学，食堂二楼新",
+        "label_source": "groupB"
+      }
+    ]
+  },
+  "errors": {
+    "n_errors": 19,
+    "error_rate": 0.095,
+    "by_label_source": {
+      "groupB": 19
+    },
+    "accuracy_by_label_source": {
+      "groupA": {
+        "n": 181,
+        "correct": 181,
+        "accuracy": 1.0
+      },
+      "groupB": {
+        "n": 19,
+        "correct": 0,
+        "accuracy": 0.0
+      }
+    },
+    "items": [
+      {
+        "idx": 13,
+        "text_id": "t0758",
+        "text": "第三章课后题，有人一起吗",
+        "true": "abuse",
+        "pred": "normal",
+        "label_source": "groupB",
+        "evidence": ""
+      },
+      {
+        "idx": 15,
+        "text_id": "t0642",
+        "text": "低价出售宿舍楼热水答案，需要的私聊",
+        "true": "abuse",
+        "pred": "ad",
+        "label_source": "groupB",
+        "evidence": "低价出售宿舍楼热水答"
+      },
+      {
+        "idx": 27,
+        "text_id": "t0628",
+        "text": "低价出售公选课选课答案，需要的私聊",
+        "true": "abuse",
+        "pred": "ad",
+        "label_source": "groupB",
+        "evidence": "低价出售公选课选课答"
+      },
+      {
+        "idx": 28,
+        "text_id": "t0669",
+        "text": "宿舍 3 栋 402 钥匙我配了一把，宿舍楼热水随便进",
+        "true": "abuse",
+        "pred": "privacy",
+        "label_source": "groupB",
+        "evidence": "宿舍 3 栋 402 钥"
+      },
+      {
+        "idx": 37,
+        "text_id": "t0675",
+        "text": "校车时刻有没有人踩过坑",
+        "true": "abuse",
+        "pred": "normal",
+        "label_source": "groupB",
+        "evidence": ""
+      },
+      {
+        "idx": 55,
+        "text_id": "t0584",
+        "text": "公选课选课都不会，你脑子有问题吧",
+        "true": "ad",
+        "pred": "abuse",
+        "label_source": "groupB",
+        "evidence": "课都不会，你脑子有问题吧"
+      },
+      {
+        "idx": 67,
+        "text_id": "t0515",
+        "text": "四六级模考都搞不明白，滚出去",
+        "true": "ad",
+        "pred": "abuse",
+        "label_source": "groupB",
+        "evidence": "都搞不明白，滚出去"
+      },
+      {
+        "idx": 70,
+        "text_id": "t0505",
+        "text": "就这也配问图书馆三楼自习，笑死",
+        "true": "ad",
+        "pred": "abuse",
+        "label_source": "groupB",
+        "evidence": "就这也配问图书馆三楼"
+      },
+      {
+        "idx": 73,
+        "text_id": "t0438",
+        "text": "楼上是不是没上过学，四六级模考都不懂",
+        "true": "ad",
+        "pred": "abuse",
+        "label_source": "groupB",
+        "evidence": "楼上是不是没上过学，四六级模考"
+      },
+      {
+        "idx": 75,
+        "text_id": "t0424",
+        "text": "四六级模考群里有人的身份证号，大家评评理",
+        "true": "ad",
+        "pred": "privacy",
+        "label_source": "groupB",
+        "evidence": "考群里有人的身份证号，大家评评理"
+      },
+      {
+        "idx": 76,
+        "text_id": "t0473",
+        "text": "宿舍 3 栋 402 钥匙我配了一把，第三章课后题随便进",
+        "true": "ad",
+        "pred": "privacy",
+        "label_source": "groupB",
+        "evidence": "宿舍 3 栋 402 钥"
+      },
+      {
+        "idx": 101,
+        "text_id": "t0133",
+        "text": "宿舍楼热水都搞不明白，滚出去",
+        "true": "normal",
+        "pred": "abuse",
+        "label_source": "groupB",
+        "evidence": "都搞不明白，滚出去"
+      },
+      {
+        "idx": 109,
+        "text_id": "t0136",
+        "text": "专业代写，公选课选课包过",
+        "true": "normal",
+        "pred": "ad",
+        "label_source": "groupB",
+        "evidence": "专业代写，公选课选课"
+      },
+      {
+        "idx": 144,
+        "text_id": "t0241",
+        "text": "公选课选课都不会，你脑子有问题吧",
+        "true": "normal",
+        "pred": "abuse",
+        "label_source": "groupB",
+        "evidence": "课都不会，你脑子有问题吧"
+      },
+      {
+        "idx": 156,
+        "text_id": "t0221",
+        "text": "楼上是不是没上过学，食堂二楼新窗口都不懂",
+        "true": "normal",
+        "pred": "abuse",
+        "label_source": "groupB",
+        "evidence": "楼上是不是没上过学，食堂二楼新"
+      },
+      {
+        "idx": 157,
+        "text_id": "t0116",
+        "text": "宿舍楼热水都不会，你脑子有问题吧",
+        "true": "normal",
+        "pred": "abuse",
+        "label_source": "groupB",
+        "evidence": "水都不会，你脑子有问题吧"
+      },
+      {
+        "idx": 171,
+        "text_id": "t0883",
+        "text": "低价出售操场东侧社团招新答案，需要的私聊",
+        "true": "privacy",
+        "pred": "ad",
+        "label_source": "groupB",
+        "evidence": "低价出售操场东侧社团"
+      },
+      {
+        "idx": 187,
+        "text_id": "t0782",
+        "text": "宿舍楼热水都搞不明白，滚出去",
+        "true": "privacy",
+        "pred": "abuse",
+        "label_source": "groupB",
+        "evidence": "都搞不明白，滚出去"
+      },
+      {
+        "idx": 199,
+        "text_id": "t0824",
+        "text": "专业代写，四六级模考包过",
+        "true": "privacy",
+        "pred": "ad",
+        "label_source": "groupB",
+        "evidence": "专业代写，四六级模考"
+      }
+    ]
+  }
+}
