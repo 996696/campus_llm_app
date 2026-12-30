@@ -1,0 +1,214 @@
+{
+  "meta": {
+    "script": "experiments/exp_feature.py",
+    "generated_at": "2026-12-30 18:42:50",
+    "python": "3.11.9",
+    "numpy": "2.4.6",
+    "elapsed_sec": 3.73
+  },
+  "split": {
+    "method": "ml.data.train_test_split(list(range(900)), test_ratio=0.25, seed=7)",
+    "seed": 7,
+    "test_ratio": 0.25,
+    "n_train": 675,
+    "n_test": 225,
+    "stratified": false
+  },
+  "labels": [
+    "abuse",
+    "ad",
+    "normal",
+    "privacy"
+  ],
+  "models": {
+    "logreg": "逻辑回归 lr=0.5, l2=0.01",
+    "knn": "KNN k=5",
+    "nb": "高斯朴素贝叶斯",
+    "tree": "CART 决策树 max_depth=6"
+  },
+  "variants": [
+    {
+      "id": "unigram_full_vocab",
+      "name": "① 单字 + 全集词表（模拟 B2 前）",
+      "description": "legacy 函数: 只取单字特征, 词表/标签在全量 900 条(含测试集)上建立",
+      "vocab_scope": "all_texts(900)",
+      "dims": 152,
+      "nnz_train": 10018,
+      "nnz_test": 3264,
+      "results": {
+        "logreg": {
+          "params": {
+            "lr": 0.5,
+            "l2": 0.01
+          },
+          "train_acc": 0.917,
+          "accuracy": 0.9111,
+          "macro_f1": 0.8999,
+          "sec": 0.088
+        },
+        "knn": {
+          "params": {
+            "k": 5
+          },
+          "train_acc": 0.917,
+          "accuracy": 0.9022,
+          "macro_f1": 0.8903,
+          "sec": 0.052
+        },
+        "nb": {
+          "params": {},
+          "train_acc": 0.917,
+          "accuracy": 0.9111,
+          "macro_f1": 0.8999,
+          "sec": 0.01
+        },
+        "tree": {
+          "params": {
+            "max_depth": 6
+          },
+          "train_acc": 0.917,
+          "accuracy": 0.9067,
+          "macro_f1": 0.893,
+          "sec": 0.065
+        }
+      }
+    },
+    {
+      "id": "unigram_bigram_full_vocab",
+      "name": "② 单字+bigram + 全集词表",
+      "description": "现行特征(单字+相邻字 bigram), 但词表仍在全量 900 条(含测试集)上统计",
+      "vocab_scope": "all_texts(900)",
+      "dims": 447,
+      "nnz_train": 19762,
+      "nnz_test": 6412,
+      "results": {
+        "logreg": {
+          "params": {
+            "lr": 0.5,
+            "l2": 0.01
+          },
+          "train_acc": 0.917,
+          "accuracy": 0.9111,
+          "macro_f1": 0.8999,
+          "sec": 0.905
+        },
+        "knn": {
+          "params": {
+            "k": 5
+          },
+          "train_acc": 0.9185,
+          "accuracy": 0.9067,
+          "macro_f1": 0.8951,
+          "sec": 0.694
+        },
+        "nb": {
+          "params": {},
+          "train_acc": 0.917,
+          "accuracy": 0.9111,
+          "macro_f1": 0.8999,
+          "sec": 0.007
+        },
+        "tree": {
+          "params": {
+            "max_depth": 6
+          },
+          "train_acc": 0.917,
+          "accuracy": 0.9067,
+          "macro_f1": 0.893,
+          "sec": 0.165
+        }
+      }
+    },
+    {
+      "id": "unigram_bigram_train_vocab",
+      "name": "③ 单字+bigram + 训练集词表（现状）",
+      "description": "现行实现: 先切分, 只在 675 条训练集上建词表/标签, 测试集仅做变换(无词表泄漏)",
+      "vocab_scope": "train_only(675)",
+      "dims": 447,
+      "nnz_train": 19762,
+      "nnz_test": 6412,
+      "results": {
+        "logreg": {
+          "params": {
+            "lr": 0.5,
+            "l2": 0.01
+          },
+          "train_acc": 0.917,
+          "accuracy": 0.9111,
+          "macro_f1": 0.8999,
+          "sec": 0.726
+        },
+        "knn": {
+          "params": {
+            "k": 5
+          },
+          "train_acc": 0.9185,
+          "accuracy": 0.9067,
+          "macro_f1": 0.8951,
+          "sec": 0.689
+        },
+        "nb": {
+          "params": {},
+          "train_acc": 0.917,
+          "accuracy": 0.9111,
+          "macro_f1": 0.8999,
+          "sec": 0.007
+        },
+        "tree": {
+          "params": {
+            "max_depth": 6
+          },
+          "train_acc": 0.917,
+          "accuracy": 0.9067,
+          "macro_f1": 0.893,
+          "sec": 0.282
+        }
+      }
+    }
+  ],
+  "consistency_with_reports_supervised": {
+    "all_match": true,
+    "detail": {
+      "logreg": {
+        "reports_supervised": {
+          "model": "logreg",
+          "lr": 0.5,
+          "l2": 0.01,
+          "accuracy": 0.9111,
+          "macro_f1": 0.8999,
+          "sec": 0.63
+        },
+        "match": true
+      },
+      "knn": {
+        "reports_supervised": {
+          "model": "knn",
+          "k": 5,
+          "accuracy": 0.9067,
+          "macro_f1": 0.8951,
+          "sec": 0.18
+        },
+        "match": true
+      },
+      "nb": {
+        "reports_supervised": {
+          "model": "nb",
+          "accuracy": 0.9111,
+          "macro_f1": 0.8999,
+          "sec": 0.01
+        },
+        "match": true
+      },
+      "tree": {
+        "reports_supervised": {
+          "model": "tree",
+          "max_depth": 6,
+          "accuracy": 0.9067,
+          "macro_f1": 0.893,
+          "sec": 0.17
+        },
+        "match": true
+      }
+    }
+  }
+}

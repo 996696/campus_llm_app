@@ -1,0 +1,129 @@
+{
+  "meta": {
+    "script": "experiments/exp_feature.py",
+    "generated_at": "2026-12-30 18:42:56",
+    "python": "3.11.9",
+    "numpy": "2.4.6",
+    "elapsed_sec": 5.55
+  },
+  "protocol": {
+    "split": "ml.train._leave_out(R, ratio=0.2, seed=42)",
+    "epochs": 40,
+    "seed": 42,
+    "itemknn": "topk=30",
+    "mf": "k=16, lr=0.01, lam=0.05",
+    "socialmf": "k=16, lr=0.01, lam=0.05, alpha=0.6, beta=5, cold_protect=True",
+    "metrics": "P@10 / R@10 / 冷启动 P@10(训练交互<3 的用户) = ml.recommend 同名函数"
+  },
+  "settings": [
+    {
+      "drop_noise": false,
+      "label": "保留噪声点击(is_noise 参与训练/测试)",
+      "R_nonzero": 5290,
+      "R_train_nonzero": 4320,
+      "R_test_nonzero": 970,
+      "results": {
+        "itemknn": {
+          "p@10": 0.2153,
+          "r@10": 0.7103,
+          "cold_p@10": 0.045,
+          "cold_users": 20,
+          "sec": 0.01
+        },
+        "mf": {
+          "p@10": 0.1781,
+          "r@10": 0.5876,
+          "cold_p@10": 0.02,
+          "cold_users": 20,
+          "sec": 1.74
+        },
+        "socialmf": {
+          "p@10": 0.1825,
+          "r@10": 0.6021,
+          "cold_p@10": 0.02,
+          "cold_users": 20,
+          "sec": 1.46
+        }
+      }
+    },
+    {
+      "drop_noise": true,
+      "label": "过滤噪声点击(drop_noise=True, 现行口径)",
+      "R_nonzero": 5026,
+      "R_train_nonzero": 4110,
+      "R_test_nonzero": 916,
+      "results": {
+        "itemknn": {
+          "p@10": 0.1875,
+          "r@10": 0.655,
+          "cold_p@10": 0.0385,
+          "cold_users": 26,
+          "sec": 0.01
+        },
+        "mf": {
+          "p@10": 0.1506,
+          "r@10": 0.5262,
+          "cold_p@10": 0.0115,
+          "cold_users": 26,
+          "sec": 1.02
+        },
+        "socialmf": {
+          "p@10": 0.1531,
+          "r@10": 0.5349,
+          "cold_p@10": 0.0115,
+          "cold_users": 26,
+          "sec": 1.31
+        }
+      }
+    }
+  ],
+  "delta_new_minus_old": {
+    "itemknn": {
+      "p@10": -0.0278,
+      "r@10": -0.0553,
+      "cold_p@10": -0.0065
+    },
+    "mf": {
+      "p@10": -0.0275,
+      "r@10": -0.0614,
+      "cold_p@10": -0.0085
+    },
+    "socialmf": {
+      "p@10": -0.0294,
+      "r@10": -0.0672,
+      "cold_p@10": -0.0085
+    }
+  },
+  "consistency_with_reports_recommend": {
+    "all_match": true,
+    "detail": {
+      "itemknn": {
+        "reports_recommend": {
+          "p@10": 0.1875,
+          "r@10": 0.655,
+          "cold_p@10": 0.0385,
+          "cold_users": 26
+        },
+        "match": true
+      },
+      "mf": {
+        "reports_recommend": {
+          "p@10": 0.1506,
+          "r@10": 0.5262,
+          "cold_p@10": 0.0115,
+          "cold_users": 26
+        },
+        "match": true
+      },
+      "socialmf": {
+        "reports_recommend": {
+          "p@10": 0.1531,
+          "r@10": 0.5349,
+          "cold_p@10": 0.0115,
+          "cold_users": 26
+        },
+        "match": true
+      }
+    }
+  }
+}
